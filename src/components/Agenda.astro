@@ -1,17 +1,19 @@
 ---
 import { home } from '../content/home'
+import { site } from '../content/site'
 import { tiragens } from '../content/tiragens'
 import { ui } from '../content/estilo'
 import { whatsapp } from '../lib/whatsapp'
 import Botao from './ui/Botao.astro'
-import SeletorDia from './ui/SeletorDia.astro'
-import ChipHorario from './ui/ChipHorario.astro'
 ---
 
 <section id="agenda" class="bloco divisao grid gap-8 md:grid-cols-2">
   <div>
     <h2 class="titulo mb-4">{home.agenda}</h2>
-    <p class="max-w-leitura text-nevoa">{home.simulacao}</p>
+    <p class="max-w-leitura text-nevoa">{home.fuso}</p>
+    <p data-mock hidden class="mt-4 text-ouro">
+      {home.simulado}
+    </p>
   </div>
   <div class="min-w-0 space-y-6">
     <label class="block">
@@ -27,17 +29,34 @@ import ChipHorario from './ui/ChipHorario.astro'
         ))}
       </select>
     </label>
-    <SeletorDia dias={home.dias} selecionado={home.dias[0]} grupo="dia" />
-    <fieldset>
-      <legend>{ui.hora}</legend>
-      <div class="flex gap-3 flex-wrap mt-3">
-        {home.horarios.map((h) => (
-          <ChipHorario valor={h} grupo="hora" />
-        ))}
+    <p role="status" class="text-ouro"></p>
+    <div data-escolhas hidden class="space-y-6">
+      <fieldset class="min-w-0">
+        <legend>{ui.dia}</legend>
+        <div data-dias class="flex gap-2 overflow-x-auto p-2"></div>
+      </fieldset>
+      <fieldset>
+        <legend>{ui.hora}</legend>
+        <div data-horas class="flex gap-3 flex-wrap mt-3"></div>
+      </fieldset>
+      <div data-envio>
+        <Botao tipo="whats" disabled>
+          {home.enviar}
+        </Botao>
+        <p class="mt-2 text-nevoa">{site.confirmacao}</p>
       </div>
-    </fieldset>
-    <Botao tipo="whats" externo href={whatsapp()}>
-      {home.whatsapp}
-    </Botao>
+    </div>
+    <div data-alternativa>
+      <Botao tipo="whats" externo href={whatsapp(site.mensagens.horarios)}>
+        {home.consultar}
+      </Botao>
+      <button type="button" hidden class="min-h-12 px-4 underline">
+        {home.tentar}
+      </button>
+    </div>
   </div>
 </section>
+<script>
+  import { iniciarAgenda } from '../lib/agenda/cliente'
+  iniciarAgenda(document.querySelector<HTMLElement>('#agenda')!)
+</script>

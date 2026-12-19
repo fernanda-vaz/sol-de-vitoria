@@ -1,4 +1,6 @@
 ---
+import { whatsapp } from '../lib/whatsapp'
+import { site } from '../content/site'
 import { home } from '../content/home'
 import { tiragens } from '../content/tiragens'
 import { ui } from '../content/estilo'
@@ -44,6 +46,9 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
         </p>
         <p class="text-nevoa mb-auto">{t.indicacao}</p>
         <Botao href="#agenda">{ui.escolher}</Botao>
+        <Botao tipo="texto" externo href={whatsapp(site.mensagens.tiragem(t.nome))}>
+          {home.perguntar}
+        </Botao>
       </article>
     ))}
   </div>
@@ -67,8 +72,10 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
   window.addEventListener('resize', atualizar)
   atualizar()
   trilho.querySelectorAll<HTMLElement>('article').forEach((card) =>
-    card.querySelector('a')!.addEventListener('click', () => {
-      document.querySelector<HTMLSelectElement>('#modalidade')!.value = card.dataset.id!
+    card.querySelector('a[href="#agenda"]')!.addEventListener('click', () => {
+      const modalidade = document.querySelector<HTMLSelectElement>('#modalidade')!
+      modalidade.value = card.dataset.id!
+      modalidade.dispatchEvent(new Event('change'))
     }),
   )
 </script>

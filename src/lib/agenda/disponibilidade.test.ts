@@ -89,3 +89,8 @@ it('falha sem expor detalhes se uma agenda recusar acesso', async () => {
   expect(r.headers.get('Cache-Control')).toBe('no-store')
   expect(await r.text()).toBe('')
 })
+it('impede o cache da consulta de confirmação', async () => {
+  const r = await pedir(env, 'dias=1&revalidar=1')
+  expect(r.status).toBe(200)
+  expect(r.headers.get('Cache-Control')).toBe('no-store')
+})

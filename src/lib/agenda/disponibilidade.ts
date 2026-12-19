@@ -46,11 +46,13 @@ export async function disponibilidade(
     return Response.json(livres, {
       headers: mock
         ? { 'Cache-Control': 'no-store', 'X-Agenda': 'simulada' }
-        : {
-            'Cache-Control': 's-maxage=60, stale-while-revalidate=300',
-            // Na Vercel, aguardar nova consulta ao expirar o minuto.
-            'Vercel-CDN-Cache-Control': 's-maxage=60, must-revalidate',
-          },
+        : url.searchParams.get('revalidar') === '1'
+          ? { 'Cache-Control': 'no-store' }
+          : {
+              'Cache-Control': 's-maxage=60, stale-while-revalidate=300',
+              // Na Vercel, aguardar nova consulta ao expirar o minuto.
+              'Vercel-CDN-Cache-Control': 's-maxage=60, must-revalidate',
+            },
     })
   } catch {
     return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
