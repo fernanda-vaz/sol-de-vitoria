@@ -1,0 +1,23 @@
+---
+import { ui } from '../../content/estilo'
+interface Props {
+  valor: string
+  grupo: string
+  selecionado?: boolean
+  indisponivel?: boolean
+}
+const { valor, grupo, selecionado, indisponivel } = Astro.props
+---
+
+<label class="opcao">
+  <input
+    class="sr-only"
+    type="radio"
+    name={grupo}
+    value={valor}
+    checked={selecionado}
+    disabled={indisponivel}
+  />
+  {valor}
+  {indisponivel && <span class="sr-only">{ui.indisponivel}</span>}
+</label>

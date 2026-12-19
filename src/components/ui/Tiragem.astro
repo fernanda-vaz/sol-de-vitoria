@@ -1,0 +1,30 @@
+---
+import type { Tiragem } from '../../content/tiragens'
+import { ui } from '../../content/estilo'
+import Botao from './Botao.astro'
+interface Props {
+  item: Tiragem
+  aberto?: boolean
+  destino: string
+}
+const { item, aberto, destino } = Astro.props
+---
+
+<details open={aberto} class="group rounded-carta bg-noite-2 p-6">
+  <summary class="list-none">
+    <span class="flex items-center justify-between gap-2">
+      <span class="titulo">{item.nome}</span>
+      <span aria-hidden="true" class="text-ouro group-open:rotate-45">
+        ＋
+      </span>
+    </span>
+    <span class="mt-3 block text-nevoa">
+      {item.quantidadeCartas} {ui.cartas} · {item.duracaoMinutos} min ·{' '}
+      {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(
+        item.precoCentavos / 100,
+      )}
+    </span>
+  </summary>
+  <p class="my-6 max-w-leitura">{item.indicacao}</p>
+  <Botao href={destino}>{ui.escolher}</Botao>
+</details>

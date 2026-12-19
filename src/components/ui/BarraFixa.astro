@@ -1,0 +1,34 @@
+---
+import Botao from './Botao.astro'
+import { ui } from '../../content/estilo'
+interface Props {
+  destino: string
+  apos: string
+}
+const { destino, apos } = Astro.props
+---
+
+<aside
+  data-apos={apos}
+  hidden
+  class="fixed inset-x-0 bottom-0 z-10 bg-noite p-3 text-center divisao md:hidden"
+>
+  <Botao href={destino}>{ui.agendar}</Botao>
+</aside>
+<script>
+  for (const barra of document.querySelectorAll<HTMLElement>('aside[data-apos]')) {
+    const inicio = document.getElementById(barra.dataset.apos!)
+    const alvo = document.getElementById(barra.querySelector('a')!.hash.slice(1))
+    if (inicio && alvo) {
+      const atualizar = () => {
+        barra.hidden =
+          inicio.getBoundingClientRect().bottom > 0 ||
+          alvo.getBoundingClientRect().top < window.innerHeight
+      }
+      const observer = new IntersectionObserver(atualizar)
+      observer.observe(inicio)
+      observer.observe(alvo)
+      atualizar()
+    }
+  }
+</script>

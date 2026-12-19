@@ -1,0 +1,25 @@
+---
+interface Props {
+  href?: string
+  tipo?: 'primario' | 'whats' | 'texto'
+  disabled?: boolean
+}
+const { href, tipo = 'primario', disabled } = Astro.props
+const Tag = href && !disabled ? 'a' : 'button'
+---
+
+<Tag
+  href={disabled ? undefined : href}
+  type={Tag === 'button' ? 'button' : undefined}
+  disabled={disabled}
+  class:list={[
+    'inline-flex min-h-12 items-center justify-center rounded-campo px-6 py-2 font-semibold text-center disabled:cursor-not-allowed disabled:line-through',
+    tipo === 'whats'
+      ? 'bg-whats text-noite'
+      : tipo === 'texto'
+        ? 'underline underline-offset-4'
+        : 'border border-ouro text-ouro hover:bg-noite-2',
+  ]}
+>
+  <slot />
+</Tag>

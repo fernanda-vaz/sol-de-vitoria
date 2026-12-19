@@ -1,0 +1,17 @@
+---
+interface Props {
+  href: string
+  destaque?: boolean
+}
+---
+
+<a
+  href={Astro.props.href}
+  class:list={[
+    'flex items-center justify-between gap-3 min-h-14 px-4 py-2 rounded-campo border border-ouro',
+    Astro.props.destaque ? 'bg-vinho font-semibold' : 'bg-noite-2',
+  ]}
+>
+  <slot />
+  <span aria-hidden="true">↗</span>
+</a>

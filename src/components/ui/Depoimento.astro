@@ -1,0 +1,11 @@
+---
+interface Props {
+  texto: string
+  primeiroNome: string
+}
+---
+
+<figure class="max-w-leitura border-l border-ouro pl-6">
+  <blockquote>{Astro.props.texto}</blockquote>
+  <figcaption class="rotulo mt-4 text-ouro">{Astro.props.primeiroNome}</figcaption>
+</figure>
