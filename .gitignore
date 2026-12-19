@@ -7,3 +7,16 @@ dist/
 !.env.example
 .DS_Store
 *.log
+
+# Configurações locais de assistentes
+AGENTS.md
+AGENTS.override.md
+CLAUDE.md
+CLAUDE.local.md
+GEMINI.md
+.claude/
+.agents/
+.codex/
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
