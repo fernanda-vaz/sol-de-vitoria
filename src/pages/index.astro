@@ -129,10 +129,10 @@ import Agenda from '../components/Agenda.astro'
         <div>
           <h2 class="titulo mb-6">{home.contato}</h2>
           <div class="flex flex-wrap gap-2">
-            <Botao tipo="whats" href={whatsapp()} externo>
+            <Botao tipo="whats" href={whatsapp()}>
               {home.whatsapp}
             </Botao>
-            <Botao tipo="texto" href={site.instagram} externo>
+            <Botao tipo="texto" href={site.instagram}>
               {home.instagram} ↗
             </Botao>
           </div>
@@ -152,7 +152,7 @@ import Agenda from '../components/Agenda.astro'
   <footer class="bloco space-y-6 text-nevoa">
     <div class="flex flex-wrap justify-between gap-4 items-center text-pergaminho">
       <span class="font-display text-subtitulo">{site.marca}</span>
-      <Botao tipo="texto" externo href={whatsapp()}>
+      <Botao tipo="texto" href={whatsapp()}>
         {home.whatsapp}
       </Botao>
       <Botao tipo="texto" href={bio.caminho}>

@@ -49,7 +49,7 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
         <p class="text-nevoa mb-auto">{t.indicacao}</p>
         <Disposicao quantidade={t.quantidadeCartas} />
         <Botao href="#agenda">{ui.escolher}</Botao>
-        <Botao tipo="texto" externo href={whatsapp(site.mensagens.tiragem(t.nome))}>
+        <Botao tipo="texto" href={whatsapp(site.mensagens.tiragem(t.nome))}>
           {home.perguntar}
         </Botao>
       </article>

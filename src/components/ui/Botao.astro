@@ -1,28 +1,27 @@
 ---
+import { atributosLink } from '../../lib/links'
 interface Props {
   href?: string
-  tipo?: 'primario' | 'whats' | 'texto'
+  tipo?: keyof typeof variantes
   disabled?: boolean
-  externo?: boolean
 }
-const { href, tipo = 'primario', disabled, externo } = Astro.props
-const Tag = href && !disabled ? 'a' : 'button'
+const base =
+  'inline-flex min-h-12 items-center justify-center rounded-campo px-6 py-2 font-semibold text-center disabled:cursor-not-allowed disabled:line-through'
+const variantes = {
+  primario: 'border border-ouro text-ouro hover:bg-noite-2',
+  whats: 'bg-whats text-noite',
+  texto: 'underline underline-offset-4',
+}
+const { href, tipo = 'primario', disabled } = Astro.props
+const link = href && !disabled
 ---
 
-<Tag
-  target={externo ? '_blank' : undefined}
-  rel={externo ? 'noopener' : undefined}
-  href={disabled ? undefined : href}
-  type={Tag === 'button' ? 'button' : undefined}
-  disabled={disabled}
-  class:list={[
-    'inline-flex min-h-12 items-center justify-center rounded-campo px-6 py-2 font-semibold text-center disabled:cursor-not-allowed disabled:line-through',
-    tipo === 'whats'
-      ? 'bg-whats text-noite'
-      : tipo === 'texto'
-        ? 'underline underline-offset-4'
-        : 'border border-ouro text-ouro hover:bg-noite-2',
-  ]}
->
-  <slot />
-</Tag>
+{link ? (
+  <a href={href} {...atributosLink(href)} class:list={[base, variantes[tipo]]}>
+    <slot />
+  </a>
+) : (
+  <button type="button" disabled={disabled} class:list={[base, variantes[tipo]]}>
+    <slot />
+  </button>
+)}
