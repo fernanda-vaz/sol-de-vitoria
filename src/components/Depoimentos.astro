@@ -6,7 +6,7 @@ import Secao from './ui/Secao.astro'
 ---
 
 <Secao titulo={home.relatos}>
-  <div class="grid gap-8 md:grid-cols-3">
+  <div data-revelar class="grid gap-8 md:grid-cols-3">
     {depoimentos.map((depoimento) => (
       <Depoimento {...depoimento} />
     ))}

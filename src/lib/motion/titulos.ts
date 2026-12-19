@@ -1,6 +1,6 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
-import { media, stagger } from './tempos'
+import { entrada, stagger } from './tempos'
 export function titulos() {
   for (const titulo of document.querySelectorAll('main h1,main h2,main h3')) {
     SplitText.create(titulo, {
@@ -12,9 +12,9 @@ export function titulos() {
           yPercent: 105,
           opacity: 0,
           stagger,
-          duration: media,
+          duration: entrada,
           ease: 'power3.out',
-          scrollTrigger: { trigger: titulo, start: 'top 98%', once: true },
+          scrollTrigger: { trigger: titulo, start: 'top 92%', once: true },
         })
       },
     })

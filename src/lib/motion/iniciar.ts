@@ -3,6 +3,8 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { Flip } from 'gsap/Flip'
 import { titulos } from './titulos'
+import { revelar } from './revelar'
+import { leitura } from './leitura'
 import { leque } from './leque'
 import { tiragens } from './tiragens'
 import { horarios } from './horarios'
@@ -30,6 +32,8 @@ export function iniciar() {
     const { signal } = controle
     const limpezas = [
       executar('titulos', titulos),
+      executar('revelar', revelar),
+      executar('leitura', leitura),
       executar('leque', leque),
       executar('tiragens', () => tiragens(signal)),
       executar('horarios', () => horarios(signal)),
