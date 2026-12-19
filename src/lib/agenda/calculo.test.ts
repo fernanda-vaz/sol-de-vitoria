@@ -44,4 +44,17 @@ describe('Disponibilidade no horário de Brasília', () => {
     ])
     expect(janelas[0].inicio).toBe(t('15:00'))
   })
+  it('aceita regras diferentes das do site', () => {
+    expect(calcularLivres([janela], [faixa('15:00', '16:00')], { intervaloMinutos: 0 })).toEqual([
+      faixa('14:00', '15:00'),
+      faixa('16:00', '18:00'),
+    ])
+    const regras = { antecedenciaMinutos: 0, passoMinutos: 60 }
+    expect(gerarHorarios([janela], 60, t('14:00'), regras)).toEqual([
+      t('14:00'),
+      t('15:00'),
+      t('16:00'),
+      t('17:00'),
+    ])
+  })
 })
