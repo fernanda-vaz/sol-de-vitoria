@@ -29,11 +29,22 @@ export const site = {
     'Envie a mensagem pelo WhatsApp e aguarde a confirmação da Rayssa.',
   ],
   duvidas: [
-    { pergunta: 'Preciso preparar uma pergunta?', resposta: 'Pode trazer uma pergunta ou só um tema. Começamos a conversa definindo juntos o foco da leitura.' },
-    { pergunta: 'As cartas dizem o que vai acontecer?', resposta: 'A leitura explora possibilidades. As decisões continuam nas suas mãos.' },
-    { pergunta: 'Como remarcar?', resposta: 'Fale comigo pelo WhatsApp para combinarmos outro horário.' },
+    {
+      pergunta: 'Preciso preparar uma pergunta?',
+      resposta:
+        'Pode trazer uma pergunta ou só um tema. Começamos a conversa definindo juntos o foco da leitura.',
+    },
+    {
+      pergunta: 'As cartas dizem o que vai acontecer?',
+      resposta: 'A leitura explora possibilidades. As decisões continuam nas suas mãos.',
+    },
+    {
+      pergunta: 'Como remarcar?',
+      resposta: 'Fale comigo pelo WhatsApp para combinarmos outro horário.',
+    },
   ],
-  privacidade: 'Você escolhe o horário sem preencher um cadastro. A conversa de agendamento acontece no WhatsApp.',
+  privacidade:
+    'Você escolhe o horário sem preencher um cadastro. A conversa de agendamento acontece no WhatsApp.',
   agenda: {
     fuso: 'America/Sao_Paulo',
     dias: 14,
@@ -43,7 +54,8 @@ export const site = {
     // TODO Usar apenas na simulação. Domingo = 0.
     expedienteExemplo: { diasDaSemana: [2, 3, 4, 5, 6], inicio: '14:00', fim: '20:00' },
   },
-  aviso: 'A leitura é uma orientação e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.',
+  aviso:
+    'A leitura é uma orientação e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.',
   confirmacao: 'O horário é confirmado pela Rayssa na conversa.',
   mensagens: {
     contato: 'Olá, Rayssa! Vim pelo seu site.',
