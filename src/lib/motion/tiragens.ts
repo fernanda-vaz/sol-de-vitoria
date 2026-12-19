@@ -1,7 +1,10 @@
 import { gsap } from 'gsap'
 import { Flip } from 'gsap/Flip'
 import { ANTES_DISPOR, DISPOR } from '../ui/disposicao'
-import { media, stagger } from './tempos'
+import { entrada } from './tempos'
+
+// Tempo total, em segundos, distribuído entre as cartas, seja qual for a quantidade.
+const ESPALHAR = 0.35
 
 /** A7: as miniaturas voam do monte e montam o desenho da tiragem. */
 export function tiragens(signal: AbortSignal) {
@@ -21,9 +24,9 @@ export function tiragens(signal: AbortSignal) {
       () => {
         Flip.from(estado, {
           scale: true,
-          duration: media,
-          stagger,
-          ease: 'power3.out',
+          duration: entrada,
+          stagger: { amount: ESPALHAR },
+          ease: 'power3.inOut',
           onComplete: () => {
             gsap.set(pecas, { clearProps: 'transform,rotate,scale,translate' })
           },
