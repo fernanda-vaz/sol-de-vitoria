@@ -1,4 +1,5 @@
 ---
+import Carta from '../components/ui/Carta.astro'
 import Base from '../layouts/Base.astro'
 import { Picture } from 'astro:assets'
 import retrato from '../assets/sobre.png'
@@ -17,6 +18,21 @@ import Agenda from '../components/Agenda.astro'
 ---
 
 <Base>
+  <div
+    data-abertura
+    hidden
+    aria-hidden="true"
+    class="fixed inset-0 z-50 bg-noite pointer-events-none flex-col items-center justify-center gap-6"
+  >
+    <Carta mini />
+    <span class="font-display text-titulo">{site.marca}</span>
+  </div>
+  <canvas
+    data-poeira
+    hidden
+    aria-hidden="true"
+    class="fixed inset-0 size-full pointer-events-none"
+  ></canvas>
   <div id="topo" class="max-w-site mx-auto">
     <Cabecalho itens={home.menu} />
   </div>
@@ -78,6 +94,25 @@ import Agenda from '../components/Agenda.astro'
         {site.formato} {site.pagamento}
       </p>
     </section>
+    <svg
+      data-constelacao
+      class="mx-auto w-48 text-ouro mb-8"
+      viewBox="0 0 200 46"
+      stroke="currentColor"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path d="M6 23 48 36 100 9 152 36 194 23" />
+      {[
+        [6, 23],
+        [48, 36],
+        [100, 9],
+        [152, 36],
+        [194, 23],
+      ].map(([x, y]) => (
+        <path d={`M${x} ${y - 6}l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z`} fill="var(--color-noite)" />
+      ))}
+    </svg>
     <Tiragens />
     <section class="bloco divisao">
       <h2 class="titulo mb-8">{home.relatos}</h2>
@@ -130,4 +165,13 @@ import Agenda from '../components/Agenda.astro'
     </details>
   </footer>
   <BarraFixa apos="inicio" destino="#agenda" />
+  <script>
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          import('../lib/motion/iniciar').then((m) => m.iniciar()).catch(() => {})
+        }
+      }),
+    )
+  </script>
 </Base>
