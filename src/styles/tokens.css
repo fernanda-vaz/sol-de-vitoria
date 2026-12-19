@@ -443,3 +443,42 @@
   rotate: 225deg;
   translate: 0 25%;
 }
+/* Como funciona: linha do tempo com os passos. A linha dourada acompanha a rolagem. */
+.passos {
+  --marco: calc(12 * var(--spacing));
+  position: relative;
+}
+.passos ol {
+  display: grid;
+  gap: calc(12 * var(--spacing));
+}
+.passos::before,
+.passos-linha {
+  content: '';
+  position: absolute;
+  top: calc(var(--marco) / 2);
+  bottom: calc(var(--marco) / 2);
+  left: calc(var(--marco) / 2);
+  border-left: var(--linha) solid color-mix(in srgb, var(--color-ouro) 25%, transparent);
+}
+.passos-linha {
+  border-color: var(--color-ouro);
+  transform-origin: top;
+}
+.passo {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--marco) 1fr;
+  gap: calc(6 * var(--spacing));
+  align-items: start;
+}
+.passo-numero {
+  display: grid;
+  place-items: center;
+  width: var(--marco);
+  aspect-ratio: 1;
+  border: var(--linha) solid var(--color-ouro);
+  border-radius: var(--radius-botao);
+  background: var(--color-noite);
+  color: var(--color-ouro);
+}

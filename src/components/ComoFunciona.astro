@@ -1,19 +1,47 @@
 ---
+// Linha do tempo dos três passos, com o resumo fixo ao lado em telas largas.
+// A linha dourada é desenhada conforme a rolagem (lib/motion/passos.ts).
 import { home } from '../content/home'
-import Secao from './ui/Secao.astro'
-const { titulo, passos, formato, pagamento } = home.como
+const { rotulo, titulo, resumo, passos, detalhes } = home.como
 ---
 
-<Secao titulo={titulo} divisao={false}>
-  <ol class="mb-8 grid gap-6 md:grid-cols-3">
-    {passos.map((passo, i) => (
-      <li class="divisao pt-4">
-        <span class="font-display text-titulo text-ouro" aria-hidden="true">
-          {String(i + 1).padStart(2, '0')}
-        </span>
-        <p>{passo}</p>
-      </li>
-    ))}
-  </ol>
-  <p class="text-nevoa">{`${formato} ${pagamento}`}</p>
-</Secao>
+<section class="bloco">
+  <div class="grid gap-12 md:grid-cols-[2fr_3fr] xl:gap-28">
+    <div class="space-y-4 md:sticky md:top-28 md:self-start">
+      <p class="rotulo text-ouro">{rotulo}</p>
+      <h2 class="titulo">{titulo}</h2>
+      <p data-leitura class="max-w-leitura text-nevoa">
+        {resumo}
+      </p>
+    </div>
+    <div>
+      <div data-passos class="passos">
+        <span class="passos-linha" aria-hidden="true"></span>
+        <ol>
+          {passos.map((passo, i) => (
+            <li class="passo">
+              <span
+                class="passo-numero font-display text-subtitulo leading-none"
+                aria-hidden="true"
+              >
+                {i + 1}
+              </span>
+              <div>
+                <h3 class="font-display text-subtitulo leading-tight">{passo.titulo}</h3>
+                <p class="mt-2 text-nevoa">{passo.texto}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <dl data-revelar class="divisao mt-12 grid gap-6 pt-8 sm:grid-cols-2">
+        {detalhes.map((detalhe) => (
+          <div>
+            <dt class="rotulo text-ouro">{detalhe.rotulo}</dt>
+            <dd class="mt-2">{detalhe.texto}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

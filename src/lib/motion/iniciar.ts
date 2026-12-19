@@ -4,6 +4,7 @@ import { SplitText } from 'gsap/SplitText'
 import { Flip } from 'gsap/Flip'
 import { titulos } from './titulos'
 import { revelar } from './revelar'
+import { passos } from './passos'
 import { leitura } from './leitura'
 import { leque } from './leque'
 import { tiragens } from './tiragens'
@@ -33,6 +34,7 @@ export function iniciar() {
     const limpezas = [
       executar('titulos', titulos),
       executar('revelar', revelar),
+      executar('passos', passos),
       executar('leitura', leitura),
       executar('leque', leque),
       executar('tiragens', () => tiragens(signal)),

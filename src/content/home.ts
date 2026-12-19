@@ -17,14 +17,21 @@ export const home = {
     ],
   },
   como: {
+    rotulo: 'Passo a passo',
     titulo: 'Como funciona',
+    resumo: 'Do primeiro toque à leitura, tudo se resolve em três passos e uma conversa.',
     passos: [
-      'Escolha a tiragem que combina com a sua pergunta.',
-      'Selecione um dia e um horário livre.',
-      'Envie a mensagem pelo WhatsApp e aguarde a confirmação da Rayssa.',
+      { titulo: 'Escolha a tiragem', texto: 'Veja qual delas combina com a sua pergunta.' },
+      { titulo: 'Reserve um horário', texto: 'Selecione um dia e um horário livre na agenda.' },
+      {
+        titulo: 'Confirme no WhatsApp',
+        texto: 'Envie a mensagem pronta e aguarde a confirmação da Rayssa.',
+      },
     ],
-    formato: 'Atendimento individual por chamada de vídeo no WhatsApp.',
-    pagamento: 'Combinamos a forma de pagamento na conversa de confirmação.',
+    detalhes: [
+      { rotulo: 'Formato', texto: 'Atendimento individual por chamada de vídeo no WhatsApp.' },
+      { rotulo: 'Pagamento', texto: 'Combinamos a forma de pagamento na conversa de confirmação.' },
+    ],
   },
   tiragens: {
     titulo: 'Escolha sua tiragem',
