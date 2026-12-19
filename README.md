@@ -21,15 +21,19 @@ Para testar a agenda sem Google, pare o servidor e inicie com `AGENDA_MOCK=1 npm
 
 | Arquivo | Conteúdo |
 | --- | --- |
-| `src/content/site.ts` | Nome, WhatsApp com 55 e DDD, história, contato, FAQ, regras da agenda e domínio |
-| `src/content/home.ts` | Seções, chamadas e mensagens de interface |
+| `src/content/site.ts` | Nome, marca, WhatsApp com 55 e DDD, Instagram, domínio, fotos, aviso e privacidade |
+| `src/content/home.ts` | Textos das seções da página inicial: história, passos, FAQ, agenda e rodapé |
+| `src/content/agenda.ts` | Regras da agenda: fuso, dias, passo, pausa, antecedência e expediente de exemplo |
+| `src/content/mensagens.ts` | Mensagens pré-preenchidas do WhatsApp |
+| `src/content/ui.ts` | Rótulos de botões e campos compartilhados entre as páginas |
+| `src/content/estilo.ts` | Exemplos exibidos somente na página `/estilo` |
 | `src/content/tiragens.ts` | Nome, indicação, preço em centavos, duração em minutos e quantidade de cartas |
 | `src/content/depoimentos.ts` | Relatos e primeiros nomes com autorização escrita |
-| `src/content/links.ts` | Ordem dos links e textos da bio |
+| `src/content/links.ts` | Ordem dos links, rodapé e textos da bio |
 | `src/content/movimento.ts` | Cartas do momento e descrições das tiragens |
 | `src/styles/tokens.css` | Paleta, tipografia, medidas e movimento |
 
-Para trocar o retrato da seção Sobre, atualize `src/assets/sobre.png` ou o import em `src/pages/index.astro`. Para a foto circular da bio, coloque a imagem otimizada em `public/imagens/` e ajuste `site.fotos[0].arquivo`. Revise os textos alternativos das duas imagens em `site.fotos`. A imagem compartilhada nas redes é `public/og-image.png` (1200 × 630).
+Para trocar o retrato da seção Sobre, atualize `src/assets/sobre.png` ou o import em `src/pages/index.astro`. Para a foto circular da bio, coloque a imagem otimizada em `public/imagens/` e ajuste `site.fotos.perfil.arquivo`. Revise os textos alternativos das duas imagens em `site.fotos`. A imagem compartilhada nas redes é `public/og-image.png` (1200 × 630).
 
 ## Google Agenda
 
