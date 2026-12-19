@@ -1,35 +1,33 @@
 import { bio } from '../../content/links'
-import { site } from '../../content/site'
 import { tiragens } from '../../content/tiragens'
+import { aoVoltarParaPagina } from '../dom'
+import { diaPorExtenso, horaCurta } from '../formatar'
+import { buscarLivres } from './api'
 import { gerarHorarios } from './calculo'
 
+/** Texto do próximo horário livre para a tiragem mais curta, ou vazio se não houver. */
 export async function proximoHorario() {
   try {
-    const resposta = await fetch('/api/disponibilidade?dias=' + site.agenda.dias, {
-      signal: AbortSignal.timeout(10000),
-    })
-    if (!resposta.ok || resposta.headers.has('X-Agenda') || !tiragens.length) return ''
+    if (!tiragens.length) return ''
+    const { livres, modo } = await buscarLivres({ limiteSegundos: 10 })
+    // Horários simulados ou de teste não aparecem na bio.
+    if (modo) return ''
     const curta = tiragens.reduce((a, b) => (a.duracaoMinutos <= b.duracaoMinutos ? a : b))
-    const [primeiro] = gerarHorarios(await resposta.json(), curta.duracaoMinutos, Date.now())
+    const [primeiro] = gerarHorarios(livres, curta.duracaoMinutos, Date.now())
     if (primeiro === undefined) return ''
-    const timeZone = site.agenda.fuso
-    const data = new Date(primeiro)
-    const dia = data.toLocaleDateString('pt-BR', {
-      weekday: 'long',
-      day: '2-digit',
-      month: '2-digit',
-      timeZone,
-    })
-    const hora = data
-      .toLocaleTimeString('pt-BR', {
-        hour: '2-digit',
-        minute: '2-digit',
-        hourCycle: 'h23',
-        timeZone,
-      })
-      .replace(':', 'h')
-    return bio.proximo(dia, hora, curta.nome)
+    return bio.proximo(diaPorExtenso(primeiro), horaCurta(primeiro), curta.nome)
   } catch {
     return ''
   }
+}
+
+/** Preenche a linha da bio e a esconde quando não há horário ou a agenda falha. */
+export function mostrarProximoHorario(linha: HTMLElement) {
+  const atualizar = async () => {
+    const texto = await proximoHorario()
+    linha.textContent = texto
+    linha.hidden = !texto
+  }
+  void atualizar()
+  aoVoltarParaPagina(() => void atualizar())
 }
