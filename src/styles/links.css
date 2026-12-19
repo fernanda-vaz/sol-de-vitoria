@@ -6,7 +6,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .bio nav li {
-    animation: distribuir var(--dur-media) var(--ease-suave) calc(var(--ordem) * var(--stagger))
+    animation: distribuir var(--dur-entrada) var(--ease-suave) calc(var(--ordem) * var(--stagger))
       backwards;
   }
   .bio nav a[data-destaque] {
@@ -35,14 +35,11 @@
     pointer-events: none;
     animation: brilho var(--dur-media) var(--ease-suave);
   }
-  .carta-bio {
-    animation: flutuar var(--dur-respiro) ease-in-out infinite alternate;
-  }
 }
 @keyframes distribuir {
   from {
     opacity: 0;
-    transform: translateY(calc(-100% * var(--ordem))) rotate(-4deg) scale(0.96);
+    transform: translateY(calc(4 * var(--spacing)));
   }
   to {
     opacity: 1;
@@ -52,11 +49,6 @@
 @keyframes pulsar {
   50% {
     transform: scale(1.025);
-  }
-}
-@keyframes flutuar {
-  to {
-    transform: translateY(calc(-2 * var(--spacing))) rotate(26deg);
   }
 }
 @media (prefers-reduced-motion: reduce) {

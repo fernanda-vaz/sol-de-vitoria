@@ -23,7 +23,7 @@ const textos = home.agenda
       {textos.modalidade}
       <select
         id="modalidade"
-        class="mt-2 block w-full bg-noite-2 rounded-campo border border-nevoa min-h-12 px-3"
+        class="mt-2 block w-full bg-noite-2 rounded-botao border border-nevoa min-h-12 px-6"
       >
         {tiragens.map((t) => (
           <option value={t.id}>{t.nome + ui.separador + ui.minutos(t.duracaoMinutos)}</option>

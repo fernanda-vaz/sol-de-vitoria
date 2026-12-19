@@ -6,11 +6,12 @@ interface Props {
   disabled?: boolean
 }
 const base =
-  'inline-flex min-h-12 items-center justify-center rounded-campo px-6 py-2 font-semibold text-center disabled:cursor-not-allowed disabled:line-through'
+  'inline-flex min-h-12 items-center justify-center rounded-botao py-2 font-semibold text-center active:scale-[0.98] disabled:cursor-not-allowed disabled:line-through'
 const variantes = {
-  primario: 'border border-ouro text-ouro hover:bg-noite-2',
-  whats: 'bg-whats text-noite',
-  texto: 'underline underline-offset-4',
+  primario:
+    'px-8 border border-ouro text-ouro hover:bg-ouro hover:text-noite disabled:hover:bg-transparent disabled:hover:text-ouro',
+  whats: 'px-8 bg-whats text-noite hover:brightness-110',
+  texto: 'px-1 underline underline-offset-4 hover:text-ouro',
 }
 const { href, tipo = 'primario', disabled } = Astro.props
 const link = href && !disabled

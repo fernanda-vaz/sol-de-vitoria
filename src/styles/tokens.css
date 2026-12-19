@@ -1,10 +1,11 @@
 @import 'tailwindcss';
 
 @theme static {
-  --color-noite: #1c1613;
-  --color-noite-2: #2f2621;
+  --color-noite: #0a0c12;
+  --color-noite-2: #141823;
+  --color-noite-3: #1f2636;
   --color-pergaminho: #f8f1e1;
-  --color-nevoa: #d2c6b5;
+  --color-nevoa: #c5c2c9;
   --color-ouro: #eba31b;
   --color-petroleo: #215d67;
   --color-vinho: #7c3150;
@@ -24,9 +25,11 @@
 
 @theme static {
   --text-titulo: clamp(2rem, 1.5rem + 2.222vw, 3.5rem);
-  --radius-campo: 4px;
+  --radius-campo: 12px;
+  --radius-botao: 999px;
+  --radius-peca: 3px;
   --radius-carta: 14px;
-  --aspect-carta: 5/8;
+  --aspect-carta: 2/3;
   --spacing: 4px;
   --spacing-toque: 44px;
   --spacing-margem: 20px;
@@ -35,9 +38,11 @@
   --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-virar: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-rapida: 200ms;
+  --dur-suave: 350ms;
   --dur-media: 600ms;
+  --dur-entrada: 900ms;
   --dur-lenta: 1200ms;
-  --stagger: 60ms;
+  --stagger: 80ms;
   --linha: 1px;
   --traco: 1.25px;
   --foco: 3px;
@@ -50,6 +55,9 @@
   }
   body {
     overflow-wrap: anywhere;
+    /* Luz fria no alto da página, como um céu antes de amanhecer. */
+    background-image: radial-gradient(120% 70svh at 50% 0%, var(--color-noite-3), transparent 70%);
+    background-repeat: no-repeat;
   }
   body::after {
     content: '';
@@ -91,7 +99,7 @@
     @apply relative inline-flex items-center justify-center min-h-toque min-w-toque rounded-campo border border-nevoa px-6 py-2;
   }
   .opcao:has(:checked) {
-    @apply bg-vinho text-pergaminho border-ouro;
+    @apply bg-ouro text-noite border-ouro font-semibold;
   }
   .opcao:has(:checked)::before {
     content: '✓';
@@ -230,6 +238,16 @@
   [data-giro] {
     transition: transform var(--dur-lenta) var(--ease-virar);
   }
+  /* Estados de toque, foco e seleção mudam aos poucos, nunca de uma vez. */
+  a,
+  button,
+  summary,
+  select,
+  .opcao {
+    transition-property: color, background-color, border-color, opacity, scale, filter;
+    transition-duration: var(--dur-suave);
+    transition-timing-function: var(--ease-suave);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-momento],
@@ -241,9 +259,6 @@
     animation: none;
   }
 }
-[data-abertura]:not([hidden]) {
-  display: flex;
-}
 [data-envio] button {
   position: relative;
 }
@@ -251,7 +266,7 @@
   content: '';
   position: absolute;
   inset: calc(-1 * var(--spacing));
-  border-radius: var(--radius-campo);
+  border-radius: var(--radius-botao);
   padding: var(--foco);
   background: conic-gradient(
     from var(--angulo-brilho),
@@ -291,7 +306,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   [data-horas] label,
-  .escolhida [data-frente],
   [data-envio] button:enabled {
     animation: aparecer var(--dur-rapida);
   }
@@ -305,13 +319,6 @@
   }
 }
 
-[data-giro] {
-  --volta: 0deg;
-  rotate: y var(--volta);
-}
-[data-angulo]:focus-visible {
-  outline-offset: 0;
-}
 @theme static {
   --dur-pulso: 3s;
   --recuo-toque: 2px;
