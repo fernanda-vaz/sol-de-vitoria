@@ -421,3 +421,25 @@
 .menu::backdrop {
   background: var(--color-noite);
 }
+/* Sanfona (lib/ui/sanfona.ts): a seta aponta para baixo e gira para cima quando aberta. */
+.sanfona summary {
+  list-style: none;
+}
+.sanfona summary::-webkit-details-marker {
+  display: none;
+}
+.sanfona-icone {
+  flex: none;
+  width: calc(2.5 * var(--spacing));
+  aspect-ratio: 1;
+  margin-inline: var(--spacing);
+  border: solid var(--color-ouro);
+  border-width: 0 var(--traco) var(--traco) 0;
+  /* Seta para baixo; o deslocamento compensa o giro e mantém a ponta centrada. */
+  rotate: 45deg;
+  translate: 0 -25%;
+}
+.sanfona:is([data-aberta='true'], [open]:not([data-aberta])) .sanfona-icone {
+  rotate: 225deg;
+  translate: 0 25%;
+}

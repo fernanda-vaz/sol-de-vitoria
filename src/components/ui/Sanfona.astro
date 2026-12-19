@@ -1,0 +1,23 @@
+---
+// Pergunta que abre e fecha com altura animada (lib/ui/sanfona.ts). Sem script, é um <details> comum.
+import type { HTMLAttributes } from 'astro/types'
+interface Props {
+  titulo: string
+  class?: HTMLAttributes<'details'>['class']
+}
+const { titulo, class: classe } = Astro.props
+---
+
+<details data-sanfona class:list={['sanfona', classe]}>
+  <summary class="flex min-h-toque items-center justify-between gap-4 py-4 hover:text-ouro">
+    {titulo}
+    <span class="sanfona-icone" aria-hidden="true"></span>
+  </summary>
+  <div data-corpo class="overflow-hidden">
+    <slot />
+  </div>
+</details>
+<script>
+  import { iniciarSanfonas } from '../../lib/ui/sanfona'
+  iniciarSanfonas()
+</script>

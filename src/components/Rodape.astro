@@ -4,6 +4,7 @@ import { home } from '../content/home'
 import { site } from '../content/site'
 import { whatsapp } from '../lib/whatsapp'
 import Botao from './ui/Botao.astro'
+import Sanfona from './ui/Sanfona.astro'
 const textos = home.rodape
 ---
 
@@ -21,8 +22,7 @@ const textos = home.rodape
     </Botao>
   </div>
   <p class="max-w-leitura">{site.aviso}</p>
-  <details>
-    <summary class="min-h-toque">{textos.privacidade}</summary>
-    <p class="max-w-leitura">{site.privacidade}</p>
-  </details>
+  <Sanfona titulo={textos.privacidade} class="max-w-leitura">
+    <p class="pb-4">{site.privacidade}</p>
+  </Sanfona>
 </footer>
