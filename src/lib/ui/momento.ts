@@ -1,7 +1,10 @@
 import { movimento } from '../../content/movimento'
+import { ui } from '../../content/ui'
+import { elemento } from '../dom'
 
+/** A3: tocar em uma carta do leque sorteia a carta do momento. */
 export function sortear() {
-  const texto = document.querySelector<HTMLElement>('[data-momento]')!
+  const texto = elemento('[data-momento]')
   texto.textContent = movimento.convite
   const cartas = document.querySelectorAll<HTMLButtonElement>('[data-angulo]')
   for (const carta of cartas) {
@@ -20,7 +23,7 @@ export function sortear() {
       }
       for (const icone of carta.querySelectorAll<HTMLElement>('[data-icone]'))
         icone.hidden = icone.dataset.icone !== sorteio.icone
-      texto.textContent = sorteio.nome + ' · ' + sorteio.texto
+      texto.textContent = sorteio.nome + ui.separador + sorteio.texto
     }
   }
 }

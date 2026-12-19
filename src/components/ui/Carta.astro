@@ -1,10 +1,11 @@
 ---
+import type { NomeSimbolo } from '../../content/simbolos'
 import Simbolo from './Simbolo.astro'
 interface Props {
   frente?: boolean
   mini?: boolean
   nome?: string
-  simbolo?: 'lua' | 'estrela' | 'chave' | 'trevo'
+  simbolo?: NomeSimbolo
 }
 const { frente, mini, nome, simbolo = 'estrela' } = Astro.props
 ---
