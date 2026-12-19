@@ -5,3 +5,6 @@ dist/
 .astro/
 .vercel/
 package-lock.json
+
+test-results/
+playwright-report/

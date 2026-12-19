@@ -1,6 +1,6 @@
 # Agenda de atendimentos
 
-A rota `GET /api/disponibilidade?dias=14` aceita de 1 a 14 dias, incluindo hoje em São Paulo. O corpo contém uma lista de intervalos livres com `inicio` e `fim` em milissegundos Unix. O fim é exclusivo. A rota não cria eventos. A página da Fase 3 ainda mostra exemplos independentes da API.
+A rota `GET /api/disponibilidade?dias=14` aceita de 1 a 14 dias, incluindo hoje em São Paulo. O corpo contém uma lista de intervalos livres com `inicio` e `fim` em milissegundos Unix. O fim é exclusivo. A rota não cria eventos. A página consulta a API ao se aproximar da agenda. Ao voltar à aba ou enviar o pedido, a consulta com `revalidar=1` ignora o cache. Sem credenciais, o visitante pode perguntar os horários pelo WhatsApp.
 
 ## Teste local
 
@@ -14,3 +14,7 @@ Com o servidor parado, execute `AGENDA_MOCK=1 npm run dev` e acesse `/api/dispon
 4. Em uma data futura dentro do período, crie uma janela das 14h às 18h. Consulte a rota, marque um compromisso ocupado das 15h às 16h na agenda de teste e consulte a mesma URL após 60 segundos. Sem outros eventos, os intervalos esperados são 14h–14h45 e 16h15–18h. Apague os eventos de teste ao terminar.
 
 A Vercel deve revalidar após 60 segundos. Erros de entrada retornam 400. Falta de configuração, falha de leitura ou resposta incompleta de livre/ocupado retornam 503 sem detalhes nem cache. Uma lista vazia com status 200 significa ausência de janelas disponíveis.
+
+## Verificação do fluxo
+
+Instale os navegadores com `npx playwright install chromium webkit` e rode `npm run test:e2e`. O teste inicia um servidor isolado e intercepta os links de WhatsApp. No modo simulado manual, não envie a mensagem de teste ao número real.

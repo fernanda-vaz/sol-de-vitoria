@@ -20,3 +20,6 @@ GEMINI.md
 .cursor/
 .cursorrules
 .github/copilot-instructions.md
+
+test-results/
+playwright-report/
