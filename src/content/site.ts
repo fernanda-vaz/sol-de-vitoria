@@ -58,6 +58,7 @@ export const site = {
     'A leitura é uma orientação e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.',
   confirmacao: 'O horário é confirmado pela Rayssa na conversa.',
   mensagens: {
+    horarios: 'Olá, Rayssa! Quais horários estão disponíveis para uma leitura?',
     contato: 'Olá, Rayssa! Vim pelo seu site.',
     bio: 'Olá, Rayssa! Vim pelo seu Instagram.',
     tiragem: (nome: string) => `Gostaria de saber mais sobre a tiragem ${nome}`,

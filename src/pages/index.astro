@@ -116,6 +116,9 @@ import Agenda from '../components/Agenda.astro'
   <footer class="bloco space-y-6 text-nevoa">
     <div class="flex flex-wrap justify-between gap-4 items-center text-pergaminho">
       <span class="font-display text-subtitulo">{site.marca}</span>
+      <Botao tipo="texto" externo href={whatsapp()}>
+        {home.whatsapp}
+      </Botao>
       <Botao tipo="texto" href="#topo">
         {home.voltar}
       </Botao>
