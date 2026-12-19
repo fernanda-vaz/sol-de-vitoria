@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-@theme {
+@theme static {
   --color-noite: #1c1613;
   --color-noite-2: #2f2621;
   --color-pergaminho: #f8f1e1;
@@ -20,4 +20,88 @@
 @theme inline {
   --font-display: var(--instrument-serif), Georgia, serif;
   --font-corpo: var(--manrope), system-ui, sans-serif;
+}
+
+@theme static {
+  --text-titulo: clamp(2rem, 1.5rem + 2.222vw, 3.5rem);
+  --radius-campo: 4px;
+  --radius-carta: 14px;
+  --aspect-carta: 5/8;
+  --spacing: 4px;
+  --spacing-toque: 44px;
+  --spacing-margem: 20px;
+  --spacing-carta: 112px;
+  --container-leitura: 62ch;
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-virar: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-rapida: 200ms;
+  --dur-media: 600ms;
+  --dur-lenta: 1200ms;
+  --stagger: 60ms;
+  --linha: 1px;
+  --traco: 1.25px;
+  --foco: 3px;
+  --grao: 0.06;
+  --divisor: 1px solid color-mix(in srgb, var(--color-ouro) 40%, transparent);
+}
+@layer base {
+  html {
+    scroll-padding-bottom: calc(var(--spacing) * 20);
+  }
+  body {
+    overflow-wrap: anywhere;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    pointer-events: none;
+    background: url('/grao.png');
+    opacity: var(--grao);
+  }
+  :focus-visible,
+  label:has(input:focus-visible) {
+    outline: var(--foco) solid var(--color-ouro);
+    outline-offset: var(--spacing);
+  }
+  button,
+  summary,
+  label:has(input) {
+    cursor: pointer;
+  }
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+@layer components {
+  .rotulo {
+    @apply text-rotulo tracking-rotulo uppercase font-semibold;
+  }
+  .titulo {
+    @apply font-display text-titulo leading-tight;
+  }
+  .margens {
+    @apply px-margem md:px-12;
+  }
+  .divisao {
+    border-top: var(--divisor);
+  }
+  .opcao {
+    @apply relative inline-flex items-center justify-center min-h-toque min-w-toque rounded-campo border border-nevoa px-6 py-2;
+  }
+  .opcao:has(:checked) {
+    @apply bg-vinho text-pergaminho border-ouro;
+  }
+  .opcao:has(:checked)::before {
+    content: '✓';
+    position: absolute;
+    inset-inline-start: var(--spacing);
+  }
+  .opcao:has(:disabled) {
+    @apply text-nevoa line-through cursor-not-allowed;
+  }
+  .opcao:has(:enabled):hover {
+    @apply border-ouro;
+  }
 }
