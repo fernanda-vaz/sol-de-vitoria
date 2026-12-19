@@ -2,6 +2,7 @@ import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
 import { curta, media, longa, intervalo } from './tempos'
 export function abertura() {
+  if (document.referrer && new URL(document.referrer).origin === location.origin) return
   if (location.hash || scrollY || performance.now() > longa * 1000) return
   try {
     if (sessionStorage.getItem('sol-abertura')) return

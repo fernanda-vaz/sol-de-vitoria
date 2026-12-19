@@ -1,0 +1,106 @@
+---
+import Base from '../layouts/Base.astro'
+import { site } from '../content/site'
+import { links, bio } from '../content/links'
+import Carta from '../components/ui/Carta.astro'
+import ItemLink from '../components/ui/ItemLink.astro'
+import '../styles/links.css'
+const perfil = site.fotos[0]
+---
+
+<Base titulo={bio.titulo} descricao={bio.descricao}>
+  <div class="bio mx-auto max-w-site min-h-svh flex flex-col">
+    <header class="margens py-4">
+      <a
+        transition:name="marca"
+        class="font-display leading-tight inline-flex min-h-toque items-center text-titulo"
+        href="/"
+      >
+        {site.marca}
+      </a>
+    </header>
+    <main class="margens mx-auto flex flex-1 flex-col items-center justify-center w-full max-w-xl text-center pb-4">
+      <div class="relative mb-4">
+        <div class="carta-bio absolute left-2/3 top-0">
+          <Carta mini />
+        </div>
+        <img
+          class="relative size-28 rounded-full border border-ouro p-1 bg-noite"
+          src={perfil.arquivo}
+          alt={perfil.alt}
+          width="112"
+          height="112"
+          fetchpriority="high"
+        />
+      </div>
+      <h1 class="font-display text-display leading-none">{site.nome}</h1>
+      <p class="text-nevoa mt-2">{bio.apresentacao}</p>
+      <nav aria-label={bio.navegacao} class="w-full mt-6">
+        <ul class="space-y-3">
+          {links
+            .filter((item) => !('rodape' in item))
+            .map((item, i) => (
+              <li style={`--ordem:${i}`}>
+                <ItemLink href={item.href} destaque={'destaque' in item && item.destaque}>
+                  {item.titulo}
+                </ItemLink>
+              </li>
+            ))}
+        </ul>
+      </nav>
+      <div class="min-h-toque mt-3 flex items-center justify-center">
+        <p data-proximo hidden aria-live="polite" class="text-rotulo text-ouro"></p>
+      </div>
+      <footer class="divisao w-full flex items-center justify-center gap-6 pt-2">
+        {links
+          .filter((item) => 'rodape' in item)
+          .map((item) =>
+            item.href === site.instagram ? (
+              <a
+                class="inline-grid place-items-center min-w-toque min-h-toque text-ouro"
+                href={item.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={item.titulo}
+              >
+                <svg
+                  width="24"
+                  height="24"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  style="stroke-width:var(--traco)"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="6" />
+                  <circle cx="12" cy="12" r="5" />
+                  <circle cx="18" cy="6" r="1" fill="currentColor" />
+                </svg>
+              </a>
+            ) : (
+              <a
+                class="inline-flex items-center min-h-toque gap-2 underline underline-offset-4"
+                href={item.href}
+              >
+                {item.titulo}
+                <span aria-hidden="true">→</span>
+              </a>
+            ),
+          )}
+      </footer>
+    </main>
+  </div>
+</Base>
+<script>
+  import { proximoHorario } from '../lib/agenda/proximo'
+  const linha = document.querySelector<HTMLElement>('[data-proximo]')!
+  async function atualizar() {
+    const texto = await proximoHorario()
+    linha.textContent = texto
+    linha.hidden = !texto
+  }
+  void atualizar()
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) void atualizar()
+  })
+</script>

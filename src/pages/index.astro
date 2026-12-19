@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro'
 import { Picture } from 'astro:assets'
 import retrato from '../assets/sobre.png'
 import { site } from '../content/site'
+import { bio } from '../content/links'
 import { home } from '../content/home'
 import { ui } from '../content/estilo'
 import { depoimentos } from '../content/depoimentos'
@@ -153,6 +154,9 @@ import Agenda from '../components/Agenda.astro'
       <span class="font-display text-subtitulo">{site.marca}</span>
       <Botao tipo="texto" externo href={whatsapp()}>
         {home.whatsapp}
+      </Botao>
+      <Botao tipo="texto" href={bio.caminho}>
+        {bio.navegacao}
       </Botao>
       <Botao tipo="texto" href="#topo">
         {home.voltar}

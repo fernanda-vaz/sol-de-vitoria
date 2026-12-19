@@ -1,0 +1,84 @@
+.carta-bio {
+  transform: rotate(18deg);
+}
+.bio nav a {
+  position: relative;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bio nav li {
+    animation: distribuir var(--dur-media) var(--ease-suave) calc(var(--ordem) * var(--stagger))
+      backwards;
+  }
+  .bio nav a[data-destaque] {
+    animation: pulsar var(--dur-media) var(--ease-suave) var(--dur-pulso);
+  }
+  .bio nav a:active {
+    translate: 0 var(--recuo-toque);
+  }
+  .bio nav a:active::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: var(--recuo-toque);
+    background: conic-gradient(
+      from var(--angulo-brilho),
+      transparent 60%,
+      var(--color-pergaminho),
+      var(--color-ouro),
+      transparent
+    );
+    mask:
+      linear-gradient(black 0 0) content-box,
+      linear-gradient(black 0 0);
+    mask-composite: exclude;
+    pointer-events: none;
+    animation: brilho var(--dur-media) var(--ease-suave);
+  }
+  .carta-bio {
+    animation: flutuar var(--dur-respiro) ease-in-out infinite alternate;
+  }
+}
+@keyframes distribuir {
+  from {
+    opacity: 0;
+    transform: translateY(calc(-100% * var(--ordem))) rotate(-4deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes pulsar {
+  50% {
+    transform: scale(1.025);
+  }
+}
+@keyframes flutuar {
+  to {
+    transform: translateY(calc(-2 * var(--spacing))) rotate(26deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bio nav a {
+    transition: opacity var(--dur-rapida);
+  }
+  .bio nav a:active {
+    opacity: 0.85;
+  }
+}
+@media (max-height: 700px) {
+  .bio main > div:first-child {
+    margin-bottom: calc(2 * var(--spacing));
+  }
+  .bio img {
+    width: calc(18 * var(--spacing));
+    height: auto;
+  }
+  .bio nav {
+    margin-top: calc(3 * var(--spacing));
+  }
+  .bio nav li:not(:last-child) {
+    margin-bottom: calc(2 * var(--spacing));
+  }
+}

@@ -312,3 +312,7 @@
 [data-angulo]:focus-visible {
   outline-offset: 0;
 }
+@theme static {
+  --dur-pulso: 3s;
+  --recuo-toque: 2px;
+}
