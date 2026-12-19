@@ -32,7 +32,7 @@ const { item, carta, destino, class: classe } = Astro.props
   </p>
   <p class="text-nevoa mb-auto">{item.indicacao}</p>
   <Disposicao quantidade={item.quantidadeCartas} />
-  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+  <div class="flex flex-col items-center gap-2 pt-4">
     <Botao href={destino}>{ui.escolher}</Botao>
     <Botao tipo="texto" href={whatsapp(mensagens.tiragem(item.nome))}>
       {home.tiragens.perguntar}
