@@ -1,11 +1,23 @@
 import { addMinutes } from 'date-fns'
-import { formatInTimeZone, fromZonedTime } from 'date-fns-tz'
+import { fromZonedTime } from 'date-fns-tz'
 import { site } from '../../content/site'
 
 const { fuso, intervaloMinutos, passoMinutos, antecedenciaMinutos } = site.agenda
 // Instantes em milissegundos, com o fim exclusivo.
 export type Intervalo = { inicio: number; fim: number }
-export const diaLocal = (instante: number) => formatInTimeZone(instante, fuso, 'yyyy-MM-dd')
+// Reutilizar o formatador evita carregar o formatador genérico de datas na bio.
+const calendario = new Intl.DateTimeFormat('en-CA', {
+  timeZone: fuso,
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+})
+export function diaLocal(instante: number) {
+  const partes = Object.fromEntries(
+    calendario.formatToParts(instante).map((p) => [p.type, p.value]),
+  )
+  return `${partes.year}-${partes.month}-${partes.day}`
+}
 export const instanteLocal = (dia: string, hora = '00:00') =>
   fromZonedTime(dia + 'T' + hora, fuso).getTime()
 
