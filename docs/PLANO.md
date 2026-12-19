@@ -21,7 +21,9 @@ O plano está dividido em 9 fases, cada uma com entregáveis e critérios de ace
 
 ## Referências e direção estética
 
-A direção é “editorial noturno”: fundo escuro quente, tipografia serifada grande, muito respiro e um único gesto de movimento forte por seção. O misticismo vem das cartas e de símbolos desenhados em linha fina; a credibilidade vem de foto real, texto claro, preços e duração visíveis.
+A direção é “editorial noturno”: fundo preto-azulado profundo, tipografia serifada grande, muito respiro e um único gesto de movimento forte por seção. O misticismo vem de cartas reais de um baralho cigano antigo, nunca de desenhos; a credibilidade vem de foto real, texto claro, preços e duração visíveis.
+
+Revisão de 19/12/2026: a primeira versão usava fundo marrom, cartas e retratos desenhados em SVG, leque que “respirava”, poeira dourada e constelação. Fernanda avaliou o conjunto como infantil e amador. Ilustrações vetoriais de cartas, pessoas ou símbolos e animações decorativas em repetição ficam fora do projeto.
 
 | Referência | O que a página mostra | O que aproveitar |
 | --- | --- | --- |
@@ -33,22 +35,24 @@ Limite desta análise: a leitura automática dessas páginas traz o HTML, não o
 
 O perfil [@rayssavitoriaterapias](https://www.instagram.com/rayssavitoriaterapias) não pôde ser lido: o Instagram bloqueia acesso automatizado. A paleta e a tipografia abaixo são provisórias e devem ser ajustadas na Fase 0 a partir de capturas do perfil. As fotos devem vir dos arquivos originais da Rayssa, não baixadas do Instagram, que comprime as imagens.
 
-O que evitar: roxo neon, estrelas genéricas de banco de imagem, fontes “de bruxa”, brilho em excesso e promessas de resultado. Esses elementos reduzem a confiança.
+O que evitar: cartas e retratos desenhados, animações decorativas em repetição, roxo neon, estrelas genéricas de banco de imagem, fontes “de bruxa”, brilho em excesso e promessas de resultado. Esses elementos reduzem a confiança.
 
 ## Design system
 
 Todos os valores vivem em `src/styles/tokens.css` como variáveis CSS e são expostos ao Tailwind v4 por `@theme`. Nenhum componente usa cor, tamanho ou duração fora dos tokens.
 
-### Cores (provisórias até a Fase 0)
+### Cores
 
 | Token | Valor | Uso |
 | --- | --- | --- |
-| `--color-noite` | `#14101C` | Fundo principal |
-| `--color-noite-2` | `#1E1829` | Superfícies e cartões |
-| `--color-pergaminho` | `#F3ECE0` | Texto principal e seções claras |
-| `--color-nevoa` | `#B9AFC4` | Texto secundário |
-| `--color-ouro` | `#C8A45D` | Acento único: linhas, ícones, foco |
-| `--color-vinho` | `#7A2E4D` | Destaque raro: selo e estado ativo |
+| `--color-noite` | `#0A0C12` | Fundo principal, preto-azulado |
+| `--color-noite-2` | `#141823` | Superfícies e cartões |
+| `--color-noite-3` | `#1F2636` | Luz fria no alto da página |
+| `--color-pergaminho` | `#F8F1E1` | Texto principal e seções claras |
+| `--color-nevoa` | `#C5C2C9` | Texto secundário |
+| `--color-ouro` | `#EBA31B` | Acento único: linhas, ícones, foco |
+| `--color-petroleo` | `#215D67` | Links sobre pergaminho e verso das cartas |
+| `--color-vinho` | `#7C3150` | Reserva da paleta, sem uso: seleção e destaque usam ouro preenchido com texto noite |
 | `--color-whats` | `#1FA855` | Somente no botão do WhatsApp |
 
 Regras: o ouro nunca preenche áreas grandes; todo par texto/fundo atinge contraste 4,5:1; uma seção clara (pergaminho) quebra o ritmo escuro na parte “Sobre”.
@@ -68,10 +72,10 @@ Os tamanhos usam `clamp()` entre 360 px e 1440 px. As fontes são auto-hospedada
 
 - Escala de espaçamento em múltiplos de 4 px: 4, 8, 12, 16, 24, 32, 48, 72, 112.
 - Margem lateral de 20 px no celular e 48 px no desktop; largura máxima de texto de 62 caracteres.
-- Raios: 4 px em botões e campos; 14 px nas cartas, na proporção 5:8 do baralho.
+- Raios: botões e links em pílula (raio total); 12 px em chips e campos; 14 px em cartões e fotos. As cartas mantêm a proporção 2:3 do baralho escaneado, com cantos quase retos.
 - Linhas de 1 px em ouro com 40% de opacidade como divisores.
 - Grão de filme sobre o fundo, em PNG de 200 px repetido com 6% de opacidade.
-- Ícones e símbolos (lua, estrela de oito pontas, chave, trevo) em SVG de traço 1,25 px, desenhados para o projeto.
+- Imagens: cartas reais escaneadas e fotografias. Não há ilustrações; os únicos SVG são ícones de interface (setas, menu, Instagram).
 
 ### Tokens de movimento
 
@@ -89,7 +93,7 @@ Os tamanhos usam `clamp()` entre 360 px e 1440 px. As fontes são auto-hospedada
 | Componente | Variações | Observação |
 | --- | --- | --- |
 | Botão | Primário (ouro vazado), WhatsApp, texto | Altura mínima de 48 px |
-| Carta | Verso, frente, miniatura | Elemento 3D com duas faces; base de quase todas as animações |
+| Carta | Frente, verso, miniatura | Imagem real da carta na frente e verso em trama de losangos; elemento 3D com duas faces |
 | Cartão de tiragem | Fechado, aberto | Nome, duração, preço, para quem serve, botão de agendar |
 | Chip de horário | Livre, selecionado, indisponível | Alvo de toque de 44 px no mínimo |
 | Seletor de dia | Faixa horizontal com rolagem por toque | Mostra 14 dias |
@@ -98,7 +102,9 @@ Os tamanhos usam `clamp()` entre 360 px e 1440 px. As fontes são auto-hospedada
 | Barra fixa inferior | Botão “Agendar” | Aparece depois do hero, só no celular |
 | Item de link | Padrão, destaque | Usado na página `/links` |
 
-A arte das cartas precisa ter origem definida: fotos do baralho da própria Rayssa com autorização da editora, ilustrações feitas para o projeto, ou um baralho Lenormand histórico em domínio público. Baralhos comerciais atuais têm direitos autorais.
+As cartas vêm de um baralho Lenormand alemão de c. 1875–1899, em domínio público: “Die ächten Wahrsagekarten der Kartenschlägerin Mlle Lenormand”, digitalizado pela Bibliothèque nationale de France (Gallica, btv1b105433047) e disponível no Wikimedia Commons. O site usa cinco das 36 cartas (Sol, Lua, Estrela, Chave e Trevo), em `src/assets/cartas/`. Baralhos comerciais atuais têm direitos autorais e não entram. Se a Rayssa preferir o baralho dela, é preciso autorização da editora.
+
+As fotos da seção Sobre e da página `/links` são provisórias, do Unsplash (Caroline Badran e Rob Wicks), até chegarem os retratos originais.
 
 ## Stack e arquitetura
 
@@ -152,7 +158,7 @@ A página principal tem sete seções em rolagem única, na ordem em que um visi
 
 | Ordem | Seção | Conteúdo | Ação principal |
 | --- | --- | --- | --- |
-| 1 | Hero | Nome, uma frase de posicionamento, baralho animado | “Ver horários” |
+| 1 | Hero | Nome, uma frase de posicionamento, a carta O Sol e, logo abaixo, o leque de cartas reais | “Ver horários” |
 | 2 | Sobre | História da Rayssa em 3 parágrafos curtos, foto real, há quanto tempo atende | Seguir a rolagem |
 | 3 | Como funciona | 3 passos: escolher a tiragem, escolher o horário, confirmar no WhatsApp; formato do atendimento | — |
 | 4 | Tiragens | Um cartão por tiragem: nome, para que serve, duração, preço, quantidade de cartas | “Agendar esta tiragem” |
@@ -178,31 +184,34 @@ A página principal tem sete seções em rolagem única, na ordem em que um visi
 
 ## Animações
 
-O baralho é o fio condutor: as mesmas cartas atravessam a página e mudam de papel a cada seção. Cada seção tem um gesto forte; o resto é revelação discreta de texto.
+Uma carta real, O Sol, é o fio condutor: ela abre a página e acompanha a rolagem até pousar no leque. O resto é revelação discreta de texto e de blocos. Nenhuma animação fica em repetição.
 
 | Nº | Onde | Animação | Técnica |
 | --- | --- | --- | --- |
-| A1 | Abertura | Preloader de até 1,2 s: uma carta de verso gira e o nome surge letra a letra | Linha do tempo GSAP; pulado em visitas repetidas na mesma sessão |
-| A2 | Hero | Leque de 5 cartas que respira devagar; ao rolar, o leque fecha em um monte e uma carta sobe e vira | ScrollTrigger com `scrub`; `transform` 3D em CSS |
-| A3 | Hero | Toque em uma carta do leque: ela vira e mostra uma “carta do momento” com uma linha de significado | Giro com `--ease-virar`; sorteio no cliente |
+| A1 | Abertura | A carta O Sol surge de verso no centro da tela, vira e assenta no hero; só então o texto aparece | Linha do tempo GSAP; pulada em visitas repetidas na mesma sessão; o conteúdo volta sozinho se o script falhar |
+| A2 | Hero até o leque | Ao rolar, a carta desce, dá uma volta completa mostrando o verso e pousa sobre um monte, que se abre em leque de cinco cartas reais | ScrollTrigger com `scrub`, sem rolagem presa; `transform` 3D |
+| A3 | Leque | Toque em uma carta: ela sobe e mostra o nome e uma pergunta de reflexão | Classe CSS e `aria-pressed` |
+| A12 | Hero, no desktop | A carta inclina de leve acompanhando o ponteiro | `quickTo` do GSAP |
+| A13 | Tiragens, Depoimentos | Os blocos sobem e aparecem em sequência ao entrar na tela | `stagger` de 80 ms, uma vez |
+| A14 | Como funciona | Linha do tempo: a linha dourada desce com a rolagem e cada passo aparece quando ela chega | ScrollTrigger com `scrub` suavizado |
+| A15 | Sobre, Como funciona, Depoimentos | O texto começa apagado e as letras acendem uma a uma conforme a rolagem | SplitText por letras com `scrub` |
+| A16 | Menu, barra fixa, dúvidas frequentes | O menu entra com opacidade e itens em sequência; a barra sobe e desce; as respostas abrem com altura animada | Transições CSS com `@starting-style`; Web Animations na sanfona |
 | A4 | Todas | Títulos revelados linha a linha por máscara | SplitText com `overflow: hidden` |
 | A5 | Sobre | A foto é revelada por um recorte em forma de carta que se expande até o formato final | `clip-path` animado ligado à rolagem |
-| A6 | Divisores | Constelação ou fases da lua desenhadas em linha conforme a rolagem | SVG com `stroke-dashoffset` |
 | A7 | Tiragens | Ao abrir um cartão, miniaturas de cartas voam do monte e montam o desenho da tiragem (3 em linha, 5 em cruz, 9 em quadrado, mesa de 36) | GSAP Flip com `stagger` |
-| A8 | Agenda | Os horários do dia entram como cartas distribuídas; o chip escolhido vira e mostra a confirmação | `stagger` de 60 ms e giro no eixo Y |
-| A9 | Fundo | Poeira dourada lenta, com no máximo 40 partículas | Canvas 2D, pausado fora da tela |
+| A8 | Agenda | Os horários do dia surgem em sequência; o chip escolhido muda de cor aos poucos | `stagger` e transição CSS |
 | A10 | Entre páginas | A marca permanece no lugar na ida de `/` para `/links` e na volta | View Transitions do Astro |
 | A11 | Botão do WhatsApp | Brilho que percorre a borda uma vez quando um horário é escolhido | `conic-gradient` animado |
 
-A7 é a animação que diferencia o site: ela explica cada tiragem mostrando a disposição real das cartas, coisa que um texto não faz.
+A2 é a assinatura do site. A7 explica cada tiragem mostrando a disposição real das cartas, coisa que um texto não faz. A6 (constelação) e A9 (poeira dourada) foram removidas na revisão de 19/12/2026.
 
 ### Regras de movimento
 
-- Só `transform` e `opacity` são animados; nenhuma animação altera layout.
+- Só `transform` e `opacity` são animados; a única exceção é a altura das respostas em “Dúvidas frequentes”, que abre por ação da visitante.
+- Nada muda de estado de uma vez: toque, foco, seleção e âncoras têm transição; as animações ligadas à rolagem usam `scrub` suavizado.
 - No celular não há trecho com rolagem presa por mais de uma altura de tela.
 - Lenis fica ativo só em telas com ponteiro fino; no toque vale a rolagem nativa.
-- Com `prefers-reduced-motion`, A1, A2, A5, A7 e A9 viram estados estáticos e o restante vira transição de opacidade de 200 ms.
-- Aparelhos fracos (`navigator.hardwareConcurrency` de 4 ou menos) não carregam A9.
+- Com `prefers-reduced-motion`, A1, A2, A5, A7 e A12 a A16 viram estados estáticos e o restante vira transição de opacidade de 200 ms.
 - Inclinação das cartas pelo giroscópio é opcional e fica para depois do lançamento, porque o iOS exige pedido de permissão.
 
 ## Agenda dinâmica com Google Agenda
@@ -395,7 +404,7 @@ Aceite: a mensagem chega ao WhatsApp com tiragem, dia e horário corretos em um 
 ### Fase 6 — Animações
 
 1. Registrar GSAP e plugins em `lib/motion/`, com carregamento sob demanda.
-2. Implementar na ordem: A4, A2, A3, A7, A8, A5, A6, A1, A11, A10, A9.
+2. Implementar na ordem: A4, A2, A3, A7, A8, A5, A1, A11, A10, A12, A13.
 3. Implementar os estados de `prefers-reduced-motion` para cada uma.
 4. Medir em um Android intermediário e cortar o que cair abaixo de 50 quadros por segundo.
 
@@ -487,7 +496,7 @@ Estes itens bloqueiam a Fase 0; sem eles o agente trabalha com conteúdo provis�
 
 Perguntas em aberto:
 
-- A arte das cartas vem do baralho dela, de ilustração própria ou de um Lenormand em domínio público?
+- A Rayssa aprova o Lenormand histórico em domínio público ou prefere fotografar o baralho dela?
 - Ela prefere duas agendas (janelas e compromissos) ou a variante de agenda única?
 - O pagamento é combinado no WhatsApp ou o site deve informar a forma de pagamento?
 - Existem outros links para a página `/links`, como curso, grupo ou loja?

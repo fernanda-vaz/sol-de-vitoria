@@ -6,11 +6,7 @@ Fernanda autorizou o uso de placeholders em 19/12/2026. Esse ajuste ao [plano](P
 
 Em `src/content/site.ts`, manter `demonstracao` ativo e exibir `avisoDemonstracao` na prévia. História, experiência, formato, pagamento, FAQ, expediente, catálogo e relatos são exemplos. Antes da publicação, substituir ou remover os exemplos, conferir as autorizações e revisar os textos. Enquanto WhatsApp e domínio forem nulos, omitir os respectivos destinos.
 
-As cinco ilustrações SVG originais usam a paleta Sol de Vitória. Os retratos são simbólicos. A arte provisória das cartas também foi desenhada para o projeto.
-
-| Perfil | Sobre | Leitura | Mesa | Baralho |
-| --- | --- | --- | --- | --- |
-| ![Perfil](../public/imagens/perfil.svg) | ![Sobre](../public/imagens/sobre.svg) | ![Leitura](../public/imagens/leitura.svg) | ![Mesa](../public/imagens/mesa.svg) | ![Baralho](../public/imagens/baralho.svg) |
+Na revisão de 19/12/2026, Fernanda descartou as ilustrações SVG (retratos simbólicos e cartas desenhadas) por parecerem infantis. As cartas passaram a ser imagens reais de um Lenormand histórico em domínio público, e as fotos provisórias vêm do Unsplash. A origem de cada imagem está no [plano](PLANO.md).
 
 ## Direção para aprovação
 
@@ -20,10 +16,11 @@ A imagem “Sol de Vitória” enviada por Fernanda substitui a paleta provisór
 
 | Token | Cor | Aplicação |
 | --- | --- | --- |
-| `--color-noite` | #1C1613 | Fundo principal em marrom profundo |
-| `--color-noite-2` | #2F2621 | Café da marca nas superfícies e no texto sobre fundo claro |
+| `--color-noite` | #0A0C12 | Fundo principal em preto-azulado (revisão de 19/12/2026; antes, marrom #1C1613) |
+| `--color-noite-2` | #141823 | Superfícies sobre o fundo escuro |
+| `--color-noite-3` | #1F2636 | Luz fria no alto da página |
 | `--color-pergaminho` | #F8F1E1 | Texto principal e fundo da seção Sobre |
-| `--color-nevoa` | #D2C6B5 | Texto secundário sobre fundos escuros |
+| `--color-nevoa` | #C5C2C9 | Texto secundário sobre fundos escuros |
 | `--color-ouro` | #EBA31B | Sol, linhas e foco sobre fundos escuros |
 | `--color-petroleo` | #215D67 | Links e foco sobre pergaminho |
 | `--color-vinho` | #7C3150 | Seleção com texto pergaminho |
@@ -34,13 +31,13 @@ O menor contraste entre os pares de texto indicados é 5,79 para 1, no botão do
 
 Instrument Serif com itálico pontual nos títulos e Manrope no corpo e nos rótulos.
 
-Proposta de arte para as cartas — ilustrações originais em traço fino com lua, estrela de oito pontas, chave e trevo. Confirmar com Rayssa antes da arte definitiva. Para o perfil e a seção Sobre, selecionar um retrato com espaço para recorte circular e outro vertical entre 5 e 8 fotos originais.
+Arte das cartas — imagens reais de um Lenormand alemão de c. 1875–1899 em domínio público. Confirmar com Rayssa se ela prefere fotografar o baralho dela. Para o perfil e a seção Sobre, selecionar um retrato com espaço para recorte circular e outro vertical entre 5 e 8 fotos originais.
 
 ## Três efeitos a validar no celular
 
 | Referência do plano | Adaptação proposta | O que observar na gravação |
 | --- | --- | --- |
-| [Vonder](https://www.vonder.ai/) | Fechar o leque enquanto a página rola e virar uma carta | Em que ponto a carta termina de virar e se o gesto acompanha a rolagem inversa |
+| [Vonder](https://www.vonder.ai/) | Uma carta real acompanha a rolagem, vira e pousa no leque | Em que ponto a carta termina de virar e se o gesto acompanha a rolagem inversa |
 | [Koesia](https://koesia.it/) | Mostrar uma tiragem por vez, com encaixe lateral | Se fica claro que existe outra opção e se é fácil voltar à rolagem vertical |
 | [Quynh](https://quynh.moe/) | Revelar a marca em até 1,2 s na primeira visita da sessão | Quanto tempo leva até o primeiro toque útil |
 

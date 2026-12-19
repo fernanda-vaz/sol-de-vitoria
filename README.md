@@ -30,10 +30,11 @@ Para testar a agenda sem Google, pare o servidor e inicie com `AGENDA_MOCK=1 npm
 | `src/content/tiragens.ts` | Nome, indicação, preço em centavos, duração em minutos e quantidade de cartas |
 | `src/content/depoimentos.ts` | Relatos e primeiros nomes com autorização escrita |
 | `src/content/links.ts` | Ordem dos links, rodapé e textos da bio |
-| `src/content/movimento.ts` | Cartas do momento e descrições das tiragens |
+| `src/content/cartas.ts` | Cartas reais usadas no site, mensagem de cada uma e ordem do leque |
+| `src/content/movimento.ts` | Textos do leque e descrições das tiragens |
 | `src/styles/tokens.css` | Paleta, tipografia, medidas e movimento |
 
-Para trocar o retrato da seção Sobre, atualize `src/assets/sobre.png` ou o import em `src/pages/index.astro`. Para a foto circular da bio, coloque a imagem otimizada em `public/imagens/` e ajuste `site.fotos.perfil.arquivo`. Revise os textos alternativos das duas imagens em `site.fotos`. A imagem compartilhada nas redes é `public/og-image.png` (1200 × 630).
+Para trocar o retrato da seção Sobre, substitua `src/assets/sobre.jpg`. Para a foto circular da bio, substitua `src/assets/perfil.jpg` (quadrada, 448 px ou mais). As duas são fotos provisórias do Unsplash. As cartas ficam em `src/assets/cartas/` (2:3, 720 × 1080 px) e vêm de um Lenormand histórico em domínio público; para incluir outra, adicione o arquivo, o import em `src/lib/cartas.ts` e a entrada em `src/content/cartas.ts`. Revise os textos alternativos das duas imagens em `site.fotos`. A imagem compartilhada nas redes é `public/og-image.png` (1200 × 630).
 
 ## Google Agenda
 
