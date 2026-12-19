@@ -39,7 +39,7 @@ export function iniciar() {
         if (!ativo) return
         const lenis = new Lenis({
           autoRaf: true,
-          prevent: (el) => !!el.closest('dialog,[data-dias],[data-trilho]'),
+          prevent: (el) => el.tagName === 'DIALOG',
         })
         lenis.on('scroll', ScrollTrigger.update)
         destruir = () => lenis.destroy()

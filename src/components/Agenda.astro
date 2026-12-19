@@ -33,7 +33,7 @@ import Botao from './ui/Botao.astro'
     <div data-escolhas hidden class="space-y-6">
       <fieldset class="min-w-0">
         <legend>{ui.dia}</legend>
-        <div data-dias class="flex gap-2 overflow-x-auto p-2"></div>
+        <div data-dias data-lenis-prevent-horizontal class="flex gap-2 overflow-x-auto p-2"></div>
       </fieldset>
       <fieldset>
         <legend>{ui.hora}</legend>

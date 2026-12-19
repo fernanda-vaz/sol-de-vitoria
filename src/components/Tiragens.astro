@@ -28,7 +28,8 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
   </div>
   <div
     data-trilho
-    class="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 xl:grid-cols-4"
+    data-lenis-prevent-horizontal
+    class="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 md:overflow-visible md:snap-none md:grid md:grid-cols-2 xl:grid-cols-4"
   >
     {tiragens.map((t, i) => (
       <article
