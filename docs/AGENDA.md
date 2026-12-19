@@ -4,7 +4,7 @@ A rota `GET /api/disponibilidade?dias=14` aceita de 1 a 14 dias, incluindo hoje 
 
 ## Teste local
 
-Com o servidor parado, execute `AGENDA_MOCK=1 npm run dev` e acesse `/api/disponibilidade?dias=14`. O cabeçalho `X-Agenda` deve indicar `simulada`. O expediente de demonstração fica em `src/content/site.ts`. Rode `npm test` para verificar o cálculo e as respostas simuladas do Google.
+Com o servidor parado, execute `AGENDA_MOCK=1 npm run dev` e acesse `/api/disponibilidade?dias=14`. O cabeçalho `X-Agenda` deve indicar `simulada`. O expediente de demonstração fica em `src/content/agenda.ts`. Rode `npm test` para verificar o cálculo e as respostas simuladas do Google.
 
 ## Configuração real
 
@@ -23,6 +23,6 @@ Instale os navegadores com `npx playwright install chromium webkit` e rode `npm 
 
 O servidor de desenvolvimento em `localhost` aceita uma cópia de livre/ocupado em `AGENDA_TESTE_LOCAL`, dentro de `.env.development.local`. O valor é um JSON com `captura` em milissegundos Unix e `ocupados` como lista de intervalos com `inicio` e `fim` na mesma unidade. Não inclua nomes, títulos, e-mails ou chaves nesse valor. O arquivo é ignorado pelo Git.
 
-Inicie com `npm run dev`, sem `AGENDA_MOCK=1`. As janelas vêm de `expedienteExemplo` em `src/content/site.ts`. A API identifica esse modo por `X-Agenda: teste-local` e não grava a resposta em cache. A cópia expira em 24 horas e não acompanha alterações posteriores do Google. Para atualizar, consulte novamente os intervalos ocupados dos próximos 14 dias, incluindo 15 minutos de margem em cada extremidade, e substitua a cópia. Não renove apenas a data de captura.
+Inicie com `npm run dev`, sem `AGENDA_MOCK=1`. As janelas vêm de `expedienteExemplo` em `src/content/agenda.ts`. A API identifica esse modo por `X-Agenda: teste-local` e não grava a resposta em cache. A cópia expira em 24 horas e não acompanha alterações posteriores do Google. Para atualizar, consulte novamente os intervalos ocupados dos próximos 14 dias, incluindo 15 minutos de margem em cada extremidade, e substitua a cópia. Não renove apenas a data de captura.
 
 Para voltar à conexão direta, remova a variável `AGENDA_TESTE_LOCAL`, configure as quatro variáveis do Google e reinicie o servidor. A cópia local não é usada nos builds da Vercel.

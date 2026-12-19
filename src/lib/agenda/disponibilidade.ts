@@ -1,75 +1,113 @@
 import { z } from 'zod'
-import { site } from '../../content/site'
-import { calcularLivres, diaLocal, deslocarDia, instanteLocal, type Intervalo } from './calculo'
+import { agenda } from '../../content/agenda'
+import { DIA } from '../tempo'
+import type { ModoAgenda } from './api'
+import {
+  calcularLivres,
+  diaLocal,
+  deslocarDia,
+  instanteLocal,
+  meioDia,
+  proximosDias,
+  type Intervalo,
+} from './calculo'
 import { consultarGoogle } from './google'
 
-const resposta = z.array(
+type Env = Record<string, string | undefined>
+type Dados = { janelas: Intervalo[]; ocupados: Intervalo[] }
+type Pedido = { primeiro: string; dias: number; agora: number; revalidar: boolean }
+type Fonte = {
+  modo?: ModoAgenda
+  carregar: (pedido: Pedido) => Promise<Dados> | Dados
+  cabecalhos: (pedido: Pedido) => Record<string, string>
+}
+
+const SEM_CACHE = { 'Cache-Control': 'no-store' }
+const intervalos = z.array(
   z.strictObject({ inicio: z.int(), fim: z.int() }).refine((i) => i.inicio < i.fim),
 )
-function expedienteTeste(primeiro: string, dias: number) {
-  const expediente = site.agenda.expedienteExemplo
-  const janelas: Intervalo[] = []
-  for (let i = 0; i < dias; i++) {
-    const dia = deslocarDia(primeiro, i)
-    if (expediente.diasDaSemana.includes(new Date(dia + 'T12:00:00Z').getUTCDay())) {
-      janelas.push({
-        inicio: instanteLocal(dia, expediente.inicio),
-        fim: instanteLocal(dia, expediente.fim),
-      })
-    }
-  }
-  return janelas
+
+/** Janelas fictícias do expediente de exemplo, usadas na simulação e no teste local. */
+function expedienteExemplo(primeiro: string, dias: number) {
+  const { diasDaSemana, inicio, fim } = agenda.expedienteExemplo
+  return proximosDias(primeiro, dias)
+    .filter((dia) => diasDaSemana.includes(meioDia(dia).getUTCDay()))
+    .map((dia) => ({ inicio: instanteLocal(dia, inicio), fim: instanteLocal(dia, fim) }))
 }
-function agendaLocal(json: string, primeiro: string, dias: number, agora: number) {
-  const dados = z.strictObject({ captura: z.int(), ocupados: resposta }).parse(JSON.parse(json))
-  if (dados.captura > agora || agora - dados.captura >= 86400000)
+
+/** Cópia local dos ocupados do Google, válida por 24 horas a partir da captura. */
+function agendaLocal(json: string, { primeiro, dias, agora }: Pedido): Dados {
+  const dados = z.strictObject({ captura: z.int(), ocupados: intervalos }).parse(JSON.parse(json))
+  if (dados.captura > agora || agora - dados.captura >= DIA)
     throw new Error('Atualize a disponibilidade local')
-  const fim = instanteLocal(deslocarDia(diaLocal(dados.captura), site.agenda.dias))
+  const fim = instanteLocal(deslocarDia(diaLocal(dados.captura), agenda.dias))
   return {
-    janelas: expedienteTeste(primeiro, dias).filter((j) => j.fim <= fim),
+    janelas: expedienteExemplo(primeiro, dias).filter((janela) => janela.fim <= fim),
     ocupados: dados.ocupados,
   }
 }
-export async function disponibilidade(
-  url: URL,
-  env: Record<string, string | undefined>,
-  agora: number,
-) {
-  const dias = url.searchParams.get('dias') ?? String(site.agenda.dias)
-  if (
-    !/^[1-9]\d?$/.test(dias) ||
-    Number(dias) > site.agenda.dias ||
-    url.searchParams.getAll('dias').length > 1
-  )
-    return new Response(null, { status: 400, headers: { 'Cache-Control': 'no-store' } })
-  try {
-    const primeiro = diaLocal(agora)
-    const periodo = {
-      inicio: instanteLocal(primeiro),
-      fim: instanteLocal(deslocarDia(primeiro, Number(dias))),
+
+function escolherFonte(env: Env): Fonte {
+  const simulada = env.AGENDA_MOCK === '1' && env.VERCEL_ENV !== 'production'
+  const local = env.VERCEL_ENV === undefined && !simulada ? env.AGENDA_TESTE_LOCAL : undefined
+  if (local)
+    return {
+      modo: 'teste-local',
+      carregar: (pedido) => agendaLocal(local, pedido),
+      cabecalhos: () => ({ 'Cache-Control': 'private, no-store' }),
     }
-    const mock = env.AGENDA_MOCK === '1' && env.VERCEL_ENV !== 'production'
-    const local = env.VERCEL_ENV === undefined && !mock && env.AGENDA_TESTE_LOCAL
-    const { janelas, ocupados } = local
-      ? agendaLocal(local, primeiro, Number(dias), agora)
-      : mock
-        ? { janelas: expedienteTeste(primeiro, Number(dias)), ocupados: [] }
-        : await consultarGoogle(periodo, env)
-    const livres = resposta.parse(calcularLivres(janelas, ocupados))
+  if (simulada)
+    return {
+      modo: 'simulada',
+      carregar: ({ primeiro, dias }) => ({
+        janelas: expedienteExemplo(primeiro, dias),
+        ocupados: [],
+      }),
+      cabecalhos: () => SEM_CACHE,
+    }
+  return {
+    carregar: ({ primeiro, dias }) =>
+      consultarGoogle(
+        { inicio: instanteLocal(primeiro), fim: instanteLocal(deslocarDia(primeiro, dias)) },
+        env,
+      ),
+    cabecalhos: ({ revalidar }) =>
+      revalidar
+        ? SEM_CACHE
+        : {
+            'Cache-Control': 's-maxage=60, stale-while-revalidate=300',
+            // Na Vercel, aguardar nova consulta ao expirar o minuto.
+            'Vercel-CDN-Cache-Control': 's-maxage=60, must-revalidate',
+          },
+  }
+}
+
+/** Lê `dias` (1 a agenda.dias, uma única vez); devolve undefined se for inválido. */
+function lerDias(url: URL) {
+  const valores = url.searchParams.getAll('dias')
+  if (valores.length > 1) return
+  const dias = valores[0] ?? String(agenda.dias)
+  if (!/^[1-9]\d?$/.test(dias) || Number(dias) > agenda.dias) return
+  return Number(dias)
+}
+
+export async function disponibilidade(url: URL, env: Env, agora: number) {
+  const dias = lerDias(url)
+  if (dias === undefined) return new Response(null, { status: 400, headers: SEM_CACHE })
+  const pedido: Pedido = {
+    primeiro: diaLocal(agora),
+    dias,
+    agora,
+    revalidar: url.searchParams.get('revalidar') === '1',
+  }
+  try {
+    const fonte = escolherFonte(env)
+    const { janelas, ocupados } = await fonte.carregar(pedido)
+    const livres = intervalos.parse(calcularLivres(janelas, ocupados))
     return Response.json(livres, {
-      headers: local
-        ? { 'Cache-Control': 'private, no-store', 'X-Agenda': 'teste-local' }
-        : mock
-          ? { 'Cache-Control': 'no-store', 'X-Agenda': 'simulada' }
-          : url.searchParams.get('revalidar') === '1'
-            ? { 'Cache-Control': 'no-store' }
-            : {
-                'Cache-Control': 's-maxage=60, stale-while-revalidate=300',
-                // Na Vercel, aguardar nova consulta ao expirar o minuto.
-                'Vercel-CDN-Cache-Control': 's-maxage=60, must-revalidate',
-              },
+      headers: { ...fonte.cabecalhos(pedido), ...(fonte.modo && { 'X-Agenda': fonte.modo }) },
     })
   } catch {
-    return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store' } })
+    return new Response(null, { status: 503, headers: SEM_CACHE })
   }
 }
