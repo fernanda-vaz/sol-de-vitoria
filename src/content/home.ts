@@ -10,7 +10,12 @@ export const home = {
   assinatura: 'Baralho cigano • Orientação & cuidado',
   sobre: 'Sobre mim',
   como: 'Como funciona',
-  tiragens: 'Escolha sua tiragem',
+  tiragens: {
+    titulo: 'Escolha sua tiragem',
+    proxima: 'Próxima tiragem',
+    anterior: 'Tiragem anterior',
+    perguntar: 'Tirar dúvidas',
+  },
   relatos: 'Quem já abriu a mesa',
   agenda: {
     titulo: 'Agenda',
@@ -30,12 +35,9 @@ export const home = {
   },
   contato: 'Vamos conversar?',
   faq: 'Dúvidas frequentes',
-  proxima: 'Próxima tiragem',
-  anterior: 'Tiragem anterior',
   aviso: 'Demonstração com história, relatos e valores ilustrativos.',
   whatsapp: 'Falar no WhatsApp',
   instagram: 'Instagram',
   voltar: 'Voltar ao topo ↑',
   privacidade: 'Privacidade',
-  perguntar: 'Tirar dúvidas',
 }

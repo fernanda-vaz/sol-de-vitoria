@@ -158,7 +158,7 @@ const ids = [
           {i === 5 &&
             tiragens
               .slice(0, 2)
-              .map((item, k) => <Tiragem item={item} aberto={k === 1} destino="#agenda" />)}
+              .map((item, k) => <Tiragem item={item} simbolo={simbolos[k % simbolos.length]} destino="#agenda" />)}
           {i === 6 && (
             <>
               <SeletorDia dias={dias} grupo="dia" selecionado={dias[0]} />

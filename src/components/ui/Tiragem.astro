@@ -1,33 +1,39 @@
 ---
 import type { Tiragem } from '../../content/tiragens'
-import { ui } from '../../content/estilo'
+import type { NomeSimbolo } from '../../content/simbolos'
+import { home } from '../../content/home'
+import { mensagens } from '../../content/mensagens'
+import { ui } from '../../content/ui'
+import { preco } from '../../lib/formatar'
+import { whatsapp } from '../../lib/whatsapp'
 import Botao from './Botao.astro'
+import Disposicao from './Disposicao.astro'
+import Simbolo from './Simbolo.astro'
 interface Props {
   item: Tiragem
-  aberto?: boolean
+  simbolo: NomeSimbolo
   destino: string
+  class?: string
 }
-const { item, aberto, destino } = Astro.props
+const { item, simbolo, destino, class: classe } = Astro.props
 ---
 
-<details open={aberto} class="group rounded-carta bg-noite-2 p-6">
-  <summary class="list-none">
-    <span class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
-      <span class="titulo min-w-0">{item.nome}</span>
-      <span aria-hidden="true" class="text-ouro group-open:hidden">
-        ＋
-      </span>
-      <span aria-hidden="true" class="hidden text-ouro group-open:inline">
-        −
-      </span>
-    </span>
-    <span class="mt-3 block text-nevoa">
-      {item.quantidadeCartas} {ui.cartas} · {item.duracaoMinutos} min ·{' '}
-      {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(
-        item.precoCentavos / 100,
-      )}
-    </span>
-  </summary>
-  <p class="my-6 max-w-leitura">{item.indicacao}</p>
+<article
+  data-id={item.id}
+  class:list={['flex flex-col gap-4 rounded-carta bg-noite-2 p-6', classe]}
+>
+  <div class="flex items-center justify-between text-ouro">
+    <Simbolo nome={simbolo} />
+    <span class="rotulo">{`${item.quantidadeCartas} ${ui.cartas}`}</span>
+  </div>
+  <h3 class="font-display text-subtitulo leading-tight">{item.nome}</h3>
+  <p class="font-semibold">
+    {preco(item.precoCentavos) + ui.separador + ui.minutos(item.duracaoMinutos)}
+  </p>
+  <p class="text-nevoa mb-auto">{item.indicacao}</p>
+  <Disposicao quantidade={item.quantidadeCartas} />
   <Botao href={destino}>{ui.escolher}</Botao>
-</details>
+  <Botao tipo="texto" href={whatsapp(mensagens.tiragem(item.nome))}>
+    {home.tiragens.perguntar}
+  </Botao>
+</article>

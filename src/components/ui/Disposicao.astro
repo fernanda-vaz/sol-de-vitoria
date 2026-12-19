@@ -1,0 +1,30 @@
+---
+import { movimento } from '../../content/movimento'
+interface Props {
+  quantidade: keyof typeof movimento.desenhos
+}
+const { quantidade } = Astro.props
+const descricao = movimento.desenhos[quantidade]
+---
+
+<button
+  type="button"
+  class="disposicao min-h-toque text-ouro"
+  aria-expanded="true"
+  data-total={quantidade}
+  data-descricao={descricao}
+  aria-label={descricao}
+>
+  <span class="mesa" aria-hidden="true">
+    {Array.from({ length: quantidade }, () => (
+      <span class="peca" />
+    ))}
+  </span>
+  <span class="rotulo" data-legenda>
+    {descricao}
+  </span>
+</button>
+<script>
+  import { iniciarDisposicoes } from '../../lib/ui/disposicao'
+  iniciarDisposicoes()
+</script>

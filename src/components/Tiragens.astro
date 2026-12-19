@@ -1,86 +1,56 @@
 ---
-import Disposicao from './Disposicao.astro'
-import { whatsapp } from '../lib/whatsapp'
-import { site } from '../content/site'
 import { home } from '../content/home'
+import { simbolos } from '../content/simbolos'
 import { tiragens } from '../content/tiragens'
-import { ui } from '../content/estilo'
-import Simbolo from './ui/Simbolo.astro'
-import Botao from './ui/Botao.astro'
-const simbolos = ['chave', 'trevo', 'lua', 'estrela'] as const
-const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
+import { ui } from '../content/ui'
+import Secao from './ui/Secao.astro'
+import Tiragem from './ui/Tiragem.astro'
+const textos = home.tiragens
+const setas = [
+  { rotulo: textos.anterior, icone: ui.icones.anterior, sentido: -1 },
+  { rotulo: textos.proxima, icone: ui.icones.proxima, sentido: 1 },
+]
 ---
 
-<section id="tiragens" class="bloco divisao">
-  <div class="flex flex-wrap justify-between items-center gap-4 mb-8">
-    <h2 class="titulo">{home.tiragens}</h2>
-    <div class="flex gap-3 md:hidden">
-      {[home.anterior, home.proxima].map((label, i) => (
-        <button
-          class="min-w-toque min-h-toque rounded-full border border-ouro text-ouro disabled:text-nevoa disabled:border-nevoa"
-          aria-label={label}
-          disabled={i === 0}
-        >
-          {i ? '→' : '←'}
-        </button>
-      ))}
-    </div>
+<Secao id="tiragens" titulo={textos.titulo}>
+  <div slot="acoes" class="flex gap-3 md:hidden">
+    {setas.map(({ rotulo, icone, sentido }) => (
+      <button
+        type="button"
+        data-sentido={sentido}
+        aria-label={rotulo}
+        disabled={sentido < 0}
+        class="min-w-toque min-h-toque rounded-full border border-ouro text-ouro disabled:text-nevoa disabled:border-nevoa"
+      >
+        {icone}
+      </button>
+    ))}
   </div>
   <div
     data-trilho
     data-lenis-prevent-horizontal
     class="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 md:overflow-visible md:snap-none md:grid md:grid-cols-2 xl:grid-cols-4"
   >
-    {tiragens.map((t, i) => (
-      <article
-        data-id={t.id}
-        class="flex shrink-0 basis-11/12 snap-start flex-col gap-4 rounded-carta bg-noite-2 p-6"
-      >
-        <div class="flex items-center justify-between text-ouro">
-          <Simbolo nome={simbolos[i % 4]} />
-          <span class="rotulo">
-            {t.quantidadeCartas} {ui.cartas}
-          </span>
-        </div>
-        <h3 class="font-display text-subtitulo leading-tight">{t.nome}</h3>
-        <p class="font-semibold">
-          {preco.format(t.precoCentavos / 100)} · {t.duracaoMinutos} min
-        </p>
-        <p class="text-nevoa mb-auto">{t.indicacao}</p>
-        <Disposicao quantidade={t.quantidadeCartas} />
-        <Botao href="#agenda">{ui.escolher}</Botao>
-        <Botao tipo="texto" href={whatsapp(site.mensagens.tiragem(t.nome))}>
-          {home.perguntar}
-        </Botao>
-      </article>
+    {tiragens.map((item, i) => (
+      <Tiragem
+        item={item}
+        simbolo={simbolos[i % simbolos.length]}
+        destino="#agenda"
+        class="shrink-0 basis-11/12 snap-start"
+      />
     ))}
   </div>
-</section>
+</Secao>
 <script>
-  const trilho = document.querySelector<HTMLElement>('[data-trilho]')!
-  const [antes, depois] = document.querySelectorAll<HTMLButtonElement>(
-    '#tiragens > div:first-child button',
-  )
-  const mudar = (sentido: number) => {
-    const passo =
-      trilho.children[1].getBoundingClientRect().left -
-      trilho.children[0].getBoundingClientRect().left
-    trilho.scrollBy({ left: sentido * passo })
+  import { elemento } from '../lib/dom'
+  import { iniciarCarrossel } from '../lib/ui/carrossel'
+  import { TIRAGEM_ESCOLHIDA, type DetalheTiragem } from '../lib/agenda/seletores'
+  const secao = elemento('#tiragens')
+  iniciarCarrossel(elemento('[data-trilho]', secao), secao.querySelectorAll('[data-sentido]'))
+  for (const cartao of secao.querySelectorAll<HTMLElement>('article[data-id]')) {
+    elemento('a[href="#agenda"]', cartao).addEventListener('click', () => {
+      const detail: DetalheTiragem = { id: cartao.dataset.id! }
+      document.dispatchEvent(new CustomEvent(TIRAGEM_ESCOLHIDA, { detail }))
+    })
   }
-  antes.onclick = () => mudar(-1)
-  depois.onclick = () => mudar(1)
-  function atualizar() {
-    antes.disabled = trilho.scrollLeft <= 1
-    depois.disabled = trilho.scrollWidth - trilho.clientWidth - trilho.scrollLeft <= 1
-  }
-  trilho.addEventListener('scroll', atualizar)
-  window.addEventListener('resize', atualizar)
-  atualizar()
-  trilho.querySelectorAll<HTMLElement>('article').forEach((card) =>
-    card.querySelector('a[href="#agenda"]')!.addEventListener('click', () => {
-      const modalidade = document.querySelector<HTMLSelectElement>('#modalidade')!
-      modalidade.value = card.dataset.id!
-      modalidade.dispatchEvent(new Event('change'))
-    }),
-  )
 </script>

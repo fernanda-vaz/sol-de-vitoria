@@ -1,10 +1,13 @@
+import type { movimento } from './movimento'
+
 export type Tiragem = {
   id: string
   nome: string
   duracaoMinutos: number
   precoCentavos: number
   indicacao: string
-  quantidadeCartas: number
+  // Cada quantidade precisa de um desenho em movimento.desenhos.
+  quantidadeCartas: keyof typeof movimento.desenhos
 }
 
 // TODO Confirmar todo o catálogo com a Rayssa antes da publicação.

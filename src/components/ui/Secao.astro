@@ -1,0 +1,23 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+interface Props {
+  titulo: string
+  id?: string
+  divisao?: boolean
+  class?: HTMLAttributes<'section'>['class']
+}
+const { titulo, id, divisao = true, class: classe } = Astro.props
+const temAcoes = Astro.slots.has('acoes')
+---
+
+<section id={id} class:list={['bloco', { divisao }, classe]}>
+  {temAcoes ? (
+    <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <h2 class="titulo">{titulo}</h2>
+      <slot name="acoes" />
+    </div>
+  ) : (
+    <h2 class="titulo mb-8">{titulo}</h2>
+  )}
+  <slot />
+</section>
