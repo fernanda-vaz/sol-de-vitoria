@@ -1,10 +1,12 @@
+export type ItemMenu = { nome: string; href: string }
+
 export const home = {
   menu: [
-    ['Sobre', '#sobre'],
-    ['Tiragens', '#tiragens'],
-    ['Agenda', '#agenda'],
-    ['Contato', '#contato'],
-  ],
+    { nome: 'Sobre', href: '#sobre' },
+    { nome: 'Tiragens', href: '#tiragens' },
+    { nome: 'Agenda', href: '#agenda' },
+    { nome: 'Contato', href: '#contato' },
+  ] satisfies ItemMenu[],
   assinatura: 'Baralho cigano • Orientação & cuidado',
   sobre: 'Sobre mim',
   como: 'Como funciona',

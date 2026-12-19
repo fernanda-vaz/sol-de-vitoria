@@ -1,21 +1,16 @@
 ---
-import { site } from '../../content/site'
-import { ui } from '../../content/estilo'
+import type { ItemMenu } from '../../content/home'
+import { ui } from '../../content/ui'
+import Marca from './Marca.astro'
 interface Props {
-  itens: string[][]
+  itens: ItemMenu[]
 }
 ---
 
 <header class="margens flex items-center justify-between gap-4 py-4">
-  <a
-    href={ui.inicio}
-    transition:name="marca"
-    class="font-display leading-tight inline-flex min-h-toque items-center text-titulo"
-  >
-    {site.marca}
-  </a>
+  <Marca />
   <button type="button" aria-haspopup="dialog" class="rotulo min-h-toque min-w-toque text-ouro">
-    {ui.menu} ☰
+    {`${ui.menu} ${ui.icones.menu}`}
   </button>
   <dialog
     data-menu
@@ -24,12 +19,12 @@ interface Props {
   >
     <div class="margens flex justify-end py-4">
       <button class="rotulo min-h-toque text-ouro" autofocus>
-        {ui.fechar} ×
+        {`${ui.fechar} ${ui.icones.fechar}`}
       </button>
     </div>
     <nav class="margens flex flex-col gap-4 py-12">
-      {Astro.props.itens.map(([nome, url]) => (
-        <a class="titulo divisao min-h-toque py-4" href={url}>
+      {Astro.props.itens.map(({ nome, href }) => (
+        <a class="titulo divisao min-h-toque py-4" href={href}>
           {nome}
         </a>
       ))}
@@ -37,10 +32,6 @@ interface Props {
   </dialog>
 </header>
 <script>
-  for (const menu of document.querySelectorAll<HTMLDialogElement>('dialog[data-menu]')) {
-    menu.previousElementSibling?.addEventListener('click', () => menu.showModal())
-    menu
-      .querySelectorAll('button,a')
-      .forEach((el) => el.addEventListener('click', () => menu.close()))
-  }
+  import { iniciarMenus } from '../../lib/ui/menu'
+  iniciarMenus()
 </script>

@@ -1,6 +1,6 @@
 ---
 import Botao from './Botao.astro'
-import { ui } from '../../content/estilo'
+import { ui } from '../../content/ui'
 interface Props {
   destino: string
   apos: string
@@ -16,19 +16,6 @@ const { destino, apos } = Astro.props
   <Botao href={destino}>{ui.agendar}</Botao>
 </aside>
 <script>
-  for (const barra of document.querySelectorAll<HTMLElement>('aside[data-apos]')) {
-    const inicio = document.getElementById(barra.dataset.apos!)
-    const alvo = document.getElementById(barra.querySelector('a')!.hash.slice(1))
-    if (inicio && alvo) {
-      const atualizar = () => {
-        barra.hidden =
-          inicio.getBoundingClientRect().bottom > 1 ||
-          alvo.getBoundingClientRect().top < window.innerHeight
-      }
-      const observer = new IntersectionObserver(atualizar, { rootMargin: '-1px 0px 0px' })
-      observer.observe(inicio)
-      observer.observe(alvo)
-      atualizar()
-    }
-  }
+  import { iniciarBarrasFixas } from '../../lib/ui/barraFixa'
+  iniciarBarrasFixas()
 </script>

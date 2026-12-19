@@ -18,10 +18,10 @@ export const ui = {
     'Depoimentos',
   ],
   navegacao: [
-    ['Paleta', '#paleta'],
-    ['Cartas', '#cartas'],
-    ['Tiragens', '#tiragens'],
-    ['Agenda', '#agenda'],
+    { nome: 'Paleta', href: '#paleta' },
+    { nome: 'Cartas', href: '#cartas' },
+    { nome: 'Tiragens', href: '#tiragens' },
+    { nome: 'Agenda', href: '#agenda' },
   ],
   tipos: [
     'Instrument Serif · 44–96 px',
