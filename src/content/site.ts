@@ -17,9 +17,10 @@ export const site = {
   demonstracao: true,
   avisoDemonstracao: 'Prévia com textos, imagens, preços e horários ilustrativos.',
   fotos: {
-    perfil: { arquivo: '/imagens/perfil.svg', alt: 'Ilustração provisória para a foto de perfil' },
-    // O arquivo do retrato fica em src/assets/sobre.png para ser otimizado pelo Astro.
-    sobre: { alt: 'Ilustração provisória para o retrato da seção Sobre' },
+    // Fotos provisórias do Unsplash, em src/assets/, até chegarem os retratos da Rayssa.
+    // perfil.jpg: Rob Wicks. sobre.jpg: Caroline Badran.
+    perfil: { alt: 'Vela acesa em um castiçal sobre fundo escuro' },
+    sobre: { alt: 'Mãos dispondo cartas sobre uma mesa de ferro trabalhado' },
   },
   aviso:
     'A leitura é uma orientação e não substitui acompanhamento médico, psicológico, jurídico ou financeiro.',

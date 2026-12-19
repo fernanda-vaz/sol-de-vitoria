@@ -1,5 +1,8 @@
 import { gsap } from 'gsap'
 import { elemento } from '../dom'
+// Segundos que a animação leva para alcançar a rolagem; evita trancos.
+const SUAVIZACAO = 0.6
+
 export function retrato() {
   const foto = elemento('#sobre img')
   gsap.fromTo(
@@ -8,7 +11,7 @@ export function retrato() {
     {
       clipPath: 'inset(0% 0% round var(--radius-carta))',
       ease: 'none',
-      scrollTrigger: { trigger: foto, start: 'top bottom', end: 'center 60%', scrub: true },
+      scrollTrigger: { trigger: foto, start: 'top bottom', end: 'center 60%', scrub: SUAVIZACAO },
     },
   )
 }

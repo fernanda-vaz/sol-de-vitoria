@@ -1,6 +1,6 @@
 ---
 import { Picture } from 'astro:assets'
-import retrato from '../assets/sobre.png'
+import retrato from '../assets/sobre.jpg'
 import { home } from '../content/home'
 import { site } from '../content/site'
 ---
@@ -11,10 +11,10 @@ import { site } from '../content/site'
       src={retrato}
       formats={['avif', 'webp']}
       fallbackFormat="webp"
-      widths={[320, 480, 640]}
+      widths={[320, 480, 640, 960]}
       sizes="(min-width: 768px) 42vw, 90vw"
       alt={site.fotos.sobre.alt}
-      class="w-full max-w-md mx-auto rounded-carta"
+      class="w-full max-w-md mx-auto rounded-carta aspect-[4/5] object-cover"
       loading="lazy"
     />
     <div class="space-y-4 max-w-leitura">
