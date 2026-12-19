@@ -1,12 +1,15 @@
 import { gsap } from 'gsap'
 import { Flip } from 'gsap/Flip'
-import { media, intervalo } from './tempos'
+import { ANTES_DISPOR, DISPOR } from '../ui/disposicao'
+import { media, stagger } from './tempos'
+
+/** A7: as miniaturas voam do monte e montam o desenho da tiragem. */
 export function tiragens(signal: AbortSignal) {
   for (const botao of document.querySelectorAll<HTMLElement>('.disposicao')) {
     const pecas = botao.querySelectorAll('.peca')
     let estado: Flip.FlipState
     botao.addEventListener(
-      'antes-dispor',
+      ANTES_DISPOR,
       () => {
         Flip.killFlipsOf(pecas)
         estado = Flip.getState(pecas)
@@ -14,12 +17,12 @@ export function tiragens(signal: AbortSignal) {
       { signal },
     )
     botao.addEventListener(
-      'dispor',
+      DISPOR,
       () => {
         Flip.from(estado, {
           scale: true,
           duration: media,
-          stagger: intervalo,
+          stagger,
           ease: 'power3.out',
           onComplete: () => {
             gsap.set(pecas, { clearProps: 'transform,rotate,scale,translate' })

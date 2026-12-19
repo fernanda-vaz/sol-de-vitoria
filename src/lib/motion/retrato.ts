@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
+import { elemento } from '../dom'
 export function retrato() {
-  const foto = document.querySelector('#sobre img')!
+  const foto = elemento('#sobre img')
   gsap.fromTo(
     foto,
     { clipPath: 'inset(20% 26% round var(--radius-carta))' },

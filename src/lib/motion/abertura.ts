@@ -1,27 +1,37 @@
 import { gsap } from 'gsap'
 import { SplitText } from 'gsap/SplitText'
-import { curta, media, longa, intervalo } from './tempos'
-export function abertura() {
-  if (document.referrer && new URL(document.referrer).origin === location.origin) return
-  if (location.hash || scrollY || performance.now() > longa * 1000) return
+import { elemento } from '../dom'
+import { rapida, media, lenta, stagger } from './tempos'
+
+const CHAVE_SESSAO = 'sol-abertura'
+
+/** A abertura só aparece na primeira visita da sessão, chegando de fora e no topo da página. */
+function deveAbrir() {
+  if (document.referrer && new URL(document.referrer).origin === location.origin) return false
+  if (location.hash || scrollY || performance.now() > lenta * 1000) return false
   try {
-    if (sessionStorage.getItem('sol-abertura')) return
-    sessionStorage.setItem('sol-abertura', '1')
+    if (sessionStorage.getItem(CHAVE_SESSAO)) return false
+    sessionStorage.setItem(CHAVE_SESSAO, '1')
+    return true
   } catch {
-    return
+    return false
   }
-  const camada = document.querySelector<HTMLElement>('[data-abertura]')!
+}
+
+export function abertura() {
+  if (!deveAbrir()) return
+  const camada = elemento('[data-abertura]')
   const nome = SplitText.create(camada.lastElementChild!, { type: 'chars' })
   const fechar = () => {
     camada.hidden = true
   }
-  const limite = setTimeout(fechar, longa * 1000)
+  const limite = setTimeout(fechar, lenta * 1000)
   camada.hidden = false
   gsap
     .timeline({ onComplete: fechar })
-    .from(camada.querySelector('.carta'), { rotationY: 180, duration: media })
-    .from(nome.chars, { opacity: 0, yPercent: 25, stagger: intervalo, duration: curta }, 0)
-    .to(camada, { opacity: 0, duration: curta }, longa - curta)
+    .from(elemento('.carta', camada), { rotationY: 180, duration: media })
+    .from(nome.chars, { opacity: 0, yPercent: 25, stagger, duration: rapida }, 0)
+    .to(camada, { opacity: 0, duration: rapida }, lenta - rapida)
   return () => {
     clearTimeout(limite)
     fechar()

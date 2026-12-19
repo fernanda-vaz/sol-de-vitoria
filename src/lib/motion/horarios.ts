@@ -1,13 +1,17 @@
 import { gsap } from 'gsap'
-import { media, intervalo, curta } from './tempos'
+import { elemento } from '../dom'
+import { seletoresAgenda } from '../agenda/seletores'
+import { media, stagger, rapida } from './tempos'
+
+/** A8: os horários entram como cartas distribuídas e o escolhido vira. */
 export function horarios(signal: AbortSignal) {
-  const grupo = document.querySelector<HTMLElement>('[data-horas]')!
+  const grupo = elemento(seletoresAgenda.horas)
   const observer = new MutationObserver(() => {
     if (grupo.children.length)
       gsap.from(grupo.children, {
         yPercent: 35,
         opacity: 0,
-        stagger: intervalo,
+        stagger,
         duration: media,
         ease: 'power3.out',
         clearProps: 'transform,opacity',
@@ -16,12 +20,12 @@ export function horarios(signal: AbortSignal) {
   observer.observe(grupo, { childList: true })
   grupo.addEventListener(
     'change',
-    (e) => {
-      const label = (e.target as HTMLInputElement).parentElement!
+    (evento) => {
+      const chip = (evento.target as HTMLInputElement).parentElement!
       gsap.fromTo(
-        label,
+        chip,
         { rotationY: -90 },
-        { rotationY: 0, duration: curta, clearProps: 'transform' },
+        { rotationY: 0, duration: rapida, clearProps: 'transform' },
       )
     },
     { signal },

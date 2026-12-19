@@ -1,6 +1,7 @@
 import { gsap } from 'gsap'
+import { elemento } from '../dom'
 export function constelacao() {
-  const linha = document.querySelector<SVGPathElement>('[data-constelacao] path')!
+  const linha = elemento<SVGPathElement>('[data-constelacao] path')
   const tamanho = linha.getTotalLength()
   gsap.fromTo(
     linha,
