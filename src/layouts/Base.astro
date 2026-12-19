@@ -6,9 +6,14 @@ import '../styles/tokens.css'
 interface Props {
   titulo?: string
   descricao?: string
+  noindex?: boolean
 }
 
-const { titulo = `${site.marca} · ${site.nome}`, descricao = site.chamada } = Astro.props
+const {
+  noindex = false,
+  titulo = `${site.marca} · ${site.nome}`,
+  descricao = site.chamada,
+} = Astro.props
 ---
 
 <!doctype html>
@@ -23,7 +28,7 @@ const { titulo = `${site.marca} · ${site.nome}`, descricao = site.chamada } = A
     <meta property="og:description" content={descricao} />
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:type" content="website" />
-    {site.demonstracao && <meta name="robots" content="noindex,nofollow" />}
+    {(noindex || site.demonstracao) && <meta name="robots" content="noindex,nofollow" />}
     <Font cssVariable="--instrument-serif" preload />
     <Font cssVariable="--manrope" />
   </head>

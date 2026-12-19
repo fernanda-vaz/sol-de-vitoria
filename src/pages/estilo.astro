@@ -1,0 +1,193 @@
+---
+import Base from '../layouts/Base.astro'
+import Cabecalho from '../components/ui/Cabecalho.astro'
+import BarraFixa from '../components/ui/BarraFixa.astro'
+import Botao from '../components/ui/Botao.astro'
+import Carta from '../components/ui/Carta.astro'
+import Simbolo from '../components/ui/Simbolo.astro'
+import ItemLink from '../components/ui/ItemLink.astro'
+import Tiragem from '../components/ui/Tiragem.astro'
+import ChipHorario from '../components/ui/ChipHorario.astro'
+import SeletorDia from '../components/ui/SeletorDia.astro'
+import Depoimento from '../components/ui/Depoimento.astro'
+import { ui } from '../content/estilo'
+import { site } from '../content/site'
+import { tiragens } from '../content/tiragens'
+import { depoimentos } from '../content/depoimentos'
+const dias = Array.from({ length: site.agenda.dias }, (_, i) =>
+  new Date(Date.parse(ui.inicioDias) + i * 86400000).toISOString().slice(0, 10),
+)
+const simbolos = ['lua', 'estrela', 'chave', 'trevo'] as const
+const ids = [
+  'paleta',
+  'tipografia',
+  'medidas',
+  'cartas',
+  'botoes',
+  'tiragens',
+  'agenda',
+  'depoimentos',
+]
+---
+
+<Base noindex titulo={ui.guia + ' · ' + site.marca} descricao={ui.descricao}>
+  <Cabecalho itens={ui.navegacao} />
+  <main class="margens mx-auto max-w-6xl pb-28">
+    <div id="inicio" class="divisao flex items-center justify-between gap-4 py-12 md:py-18">
+      <div>
+        <p class="rotulo text-ouro">{site.nome}</p>
+        <h1 class="font-display text-display leading-tight">{ui.guia}</h1>
+        <p class="mt-4 text-nevoa">{ui.descricao}</p>
+      </div>
+      <div class="hidden rotate-6 md:block">
+        <Carta />
+      </div>
+    </div>
+    <nav aria-label={ui.guia} class="mb-8 flex flex-wrap gap-x-6">
+      {ui.secoes.map((nome, i) => (
+        <a
+          href={'#' + ids[i]}
+          class="inline-flex min-h-toque items-center text-ouro underline underline-offset-4"
+        >
+          {nome}
+        </a>
+      ))}
+    </nav>
+    {ui.secoes.map((nome, i) => (
+      <section id={ids[i]} class="divisao py-12 md:grid md:grid-cols-3 md:gap-8">
+        <h2 class="titulo mb-6">
+          <span class="rotulo mb-2 block text-ouro">0{i + 1}</span>
+          {nome}
+        </h2>
+        <div class="col-span-2 min-w-0 space-y-6">
+          {i === 0 && (
+            <ul class="grid grid-cols-2 gap-4 md:grid-cols-3">
+              {ui.cores.map((c) => (
+                <li>
+                  <div
+                    class="mb-2 h-18 rounded-campo border border-nevoa/40"
+                    style={`background:var(--color-${c})`}
+                  />
+                  <span class="block">{c}</span>
+                  <code data-token={'color-' + c} class="text-nevoa"></code>
+                </li>
+              ))}
+            </ul>
+          )}
+          {i === 1 &&
+            ui.tipos.map((tipo, j) => (
+              <div>
+                <p class="text-rotulo text-nevoa">{tipo}</p>
+                <p
+                  class={
+                    [
+                      'font-display text-display leading-tight',
+                      'titulo',
+                      'max-w-leitura',
+                      'rotulo',
+                    ][j]
+                  }
+                >
+                  {j === 0 ? (
+                    <em>{site.marca}</em>
+                  ) : (
+                    [site.marca, ui.titulo, site.chamada, ui.rotulo][j]
+                  )}
+                </p>
+              </div>
+            ))}
+          {i === 2 && (
+            <>
+              <div class="flex flex-wrap items-end gap-4">
+                {ui.passos.map((n) => (
+                  <div class="text-rotulo">
+                    <div
+                      class="mb-2 w-2 bg-ouro"
+                      style={`height:calc(var(--spacing) * ${n / 4})`}
+                    />
+                    {n}
+                  </div>
+                ))}
+              </div>
+              <dl>
+                {ui.tokens.map((t) => (
+                  <div class="divisao flex flex-wrap justify-between gap-2 py-2">
+                    <dt>{t}</dt>
+                    <dd class="text-nevoa" data-token={t}></dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
+          {i === 3 && (
+            <>
+              <div class="flex items-center justify-between gap-2">
+                {ui.faces.map((face, j) => (
+                  <figure class="min-w-0 text-center">
+                    <Carta frente={j === 1} mini={j === 2} nome={ui.estrela} />
+                    <figcaption class="mt-2 text-rotulo">{face}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <div class="flex justify-between text-ouro">
+                {simbolos.map((nome) => (
+                  <Simbolo nome={nome} />
+                ))}
+              </div>
+            </>
+          )}
+          {i === 4 && (
+            <>
+              <div class="flex flex-wrap gap-3">
+                <Botao href="#agenda">{ui.botoes[0]}</Botao>
+                <Botao tipo="whats" href="#agenda">
+                  {ui.botoes[1]}
+                </Botao>
+                <Botao tipo="texto" href="#inicio">
+                  {ui.botoes[2]}
+                </Botao>
+                <Botao disabled>{ui.agendar}</Botao>
+              </div>
+              <p class="text-nevoa">{ui.exemplo}</p>
+              <ItemLink destaque href="#agenda">
+                {ui.links[0]}
+              </ItemLink>
+              <ItemLink href="#tiragens">{ui.links[1]}</ItemLink>
+            </>
+          )}
+          {i === 5 &&
+            tiragens
+              .slice(0, 2)
+              .map((item, k) => <Tiragem item={item} aberto={k === 1} destino="#agenda" />)}
+          {i === 6 && (
+            <>
+              <SeletorDia dias={dias} grupo="dia" selecionado={dias[0]} />
+              <fieldset>
+                <legend>{ui.hora}</legend>
+                <div class="mt-4 flex flex-wrap gap-3">
+                  {ui.horarios.map((h, k) => (
+                    <ChipHorario
+                      grupo="hora"
+                      valor={h}
+                      selecionado={k === 1}
+                      indisponivel={k === 2}
+                    />
+                  ))}
+                </div>
+              </fieldset>
+              <p class="text-nevoa">{ui.exemplo}</p>
+            </>
+          )}
+          {i === 7 && <Depoimento {...depoimentos[0]} />}
+        </div>
+      </section>
+    ))}
+  </main>
+  <BarraFixa apos="inicio" destino="#agenda" />
+</Base>
+<script>
+  const styles = getComputedStyle(document.documentElement)
+  for (const el of document.querySelectorAll<HTMLElement>('[data-token]')) {
+    el.textContent = styles.getPropertyValue('--' + el.dataset.token).trim()
+  }
+</script>
