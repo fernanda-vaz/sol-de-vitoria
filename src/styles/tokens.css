@@ -1,0 +1,23 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-noite: #1c1613;
+  --color-noite-2: #2f2621;
+  --color-pergaminho: #f8f1e1;
+  --color-nevoa: #d2c6b5;
+  --color-ouro: #eba31b;
+  --color-petroleo: #215d67;
+  --color-vinho: #7c3150;
+  --color-terracota: #cd4e35;
+  --color-whats: #1fa855;
+  --text-display: clamp(2.75rem, 1.667rem + 4.815vw, 6rem);
+  --text-corpo: clamp(1rem, 0.958rem + 0.185vw, 1.125rem);
+  --text-rotulo: clamp(0.75rem, 0.729rem + 0.093vw, 0.8125rem);
+  --tracking-rotulo: 0.12em;
+  --leading-corpo: 1.6;
+}
+
+@theme inline {
+  --font-display: var(--instrument-serif), Georgia, serif;
+  --font-corpo: var(--manrope), system-ui, sans-serif;
+}

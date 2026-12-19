@@ -1,0 +1,33 @@
+---
+import { Font } from 'astro:assets'
+import { site } from '../content/site'
+import '../styles/tokens.css'
+
+interface Props {
+  titulo?: string
+  descricao?: string
+}
+
+const { titulo = `${site.marca} · ${site.nome}`, descricao = site.chamada } = Astro.props
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+    <meta name="author" content={site.nome} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:type" content="website" />
+    {site.demonstracao && <meta name="robots" content="noindex,nofollow" />}
+    <Font cssVariable="--instrument-serif" preload />
+    <Font cssVariable="--manrope" />
+  </head>
+  <body class="bg-noite font-corpo text-corpo leading-corpo text-pergaminho">
+    <slot />
+  </body>
+</html>
