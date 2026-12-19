@@ -1,0 +1,28 @@
+---
+import { bio } from '../content/links'
+import { home } from '../content/home'
+import { site } from '../content/site'
+import { whatsapp } from '../lib/whatsapp'
+import Botao from './ui/Botao.astro'
+const textos = home.rodape
+---
+
+<footer class="bloco space-y-6 text-nevoa">
+  <div class="flex flex-wrap justify-between gap-4 items-center text-pergaminho">
+    <span class="font-display text-subtitulo">{site.marca}</span>
+    <Botao tipo="texto" href={whatsapp()}>
+      {home.contato.whatsapp}
+    </Botao>
+    <Botao tipo="texto" href={bio.caminho}>
+      {bio.navegacao}
+    </Botao>
+    <Botao tipo="texto" href="#topo">
+      {textos.voltar}
+    </Botao>
+  </div>
+  <p class="max-w-leitura">{site.aviso}</p>
+  <details>
+    <summary class="min-h-toque">{textos.privacidade}</summary>
+    <p class="max-w-leitura">{site.privacidade}</p>
+  </details>
+</footer>

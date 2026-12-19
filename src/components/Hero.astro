@@ -1,0 +1,28 @@
+---
+import { home } from '../content/home'
+import { site } from '../content/site'
+import { ui } from '../content/ui'
+import Botao from './ui/Botao.astro'
+import Leque from './Leque.astro'
+---
+
+<section
+  id="inicio"
+  class="abertura margens mx-auto max-w-site divisao grid content-center items-center gap-6 py-8 text-center md:grid-cols-2 md:py-18 md:text-left"
+>
+  <div class="md:order-last">
+    <Leque />
+  </div>
+  <div class="space-y-6">
+    <p class="rotulo text-ouro">{site.assinatura}</p>
+    <h1 class="font-display text-display leading-none">{site.nome}</h1>
+    <p class="max-w-leitura">{site.chamada}</p>
+    <Botao href="#agenda">
+      {ui.verHorarios}
+      <span class="ml-4" aria-hidden="true">
+        {ui.icones.abaixo}
+      </span>
+    </Botao>
+    {site.demonstracao && <p class="text-rotulo text-nevoa">{home.aviso}</p>}
+  </div>
+</section>

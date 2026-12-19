@@ -1,0 +1,28 @@
+---
+import { Picture } from 'astro:assets'
+import retrato from '../assets/sobre.png'
+import { home } from '../content/home'
+import { site } from '../content/site'
+---
+
+<section id="sobre" class="bg-pergaminho text-noite">
+  <div class="bloco grid items-center gap-8 md:grid-cols-2 xl:gap-18">
+    <Picture
+      src={retrato}
+      formats={['avif', 'webp']}
+      fallbackFormat="webp"
+      widths={[320, 480, 640]}
+      sizes="(min-width: 768px) 42vw, 90vw"
+      alt={site.fotos.sobre.alt}
+      class="w-full max-w-md mx-auto rounded-carta"
+      loading="lazy"
+    />
+    <div class="space-y-4 max-w-leitura">
+      <p class="rotulo text-petroleo">{home.sobre.rotulo}</p>
+      <h2 class="titulo">{site.nome}</h2>
+      {home.sobre.historia.map((paragrafo) => (
+        <p>{paragrafo}</p>
+      ))}
+    </div>
+  </div>
+</section>

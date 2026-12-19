@@ -1,0 +1,21 @@
+---
+// Camadas das animações A1 (preloader) e A9 (poeira); ficam ocultas até o script de movimento.
+import { site } from '../content/site'
+import Carta from './ui/Carta.astro'
+---
+
+<div
+  data-abertura
+  hidden
+  aria-hidden="true"
+  class="fixed inset-0 z-50 bg-noite pointer-events-none flex-col items-center justify-center gap-6"
+>
+  <Carta mini />
+  <span class="font-display text-titulo">{site.marca}</span>
+</div>
+<canvas
+  data-poeira
+  hidden
+  aria-hidden="true"
+  class="fixed inset-0 size-full pointer-events-none"
+></canvas>

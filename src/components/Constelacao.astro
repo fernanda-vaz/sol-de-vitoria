@@ -1,0 +1,25 @@
+---
+// Divisor desenhado conforme a rolagem (A6, em lib/motion/constelacao.ts).
+const estrelas = [
+  [6, 23],
+  [48, 36],
+  [100, 9],
+  [152, 36],
+  [194, 23],
+]
+const traco = 'M' + estrelas.map(([x, y]) => `${x} ${y}`).join(' ')
+---
+
+<svg
+  data-constelacao
+  class="mx-auto w-48 text-ouro mb-8"
+  viewBox="0 0 200 46"
+  stroke="currentColor"
+  fill="none"
+  aria-hidden="true"
+>
+  <path d={traco} />
+  {estrelas.map(([x, y]) => (
+    <path d={`M${x} ${y - 6}l2 4 4 2-4 2-2 4-2-4-4-2 4-2Z`} fill="var(--color-noite)" />
+  ))}
+</svg>

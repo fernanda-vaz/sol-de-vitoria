@@ -1,0 +1,19 @@
+---
+import { home } from '../content/home'
+import Secao from './ui/Secao.astro'
+const { titulo, passos, formato, pagamento } = home.como
+---
+
+<Secao titulo={titulo} divisao={false}>
+  <ol class="mb-8 grid gap-6 md:grid-cols-3">
+    {passos.map((passo, i) => (
+      <li class="divisao pt-4">
+        <span class="font-display text-titulo text-ouro" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <p>{passo}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="text-nevoa">{`${formato} ${pagamento}`}</p>
+</Secao>

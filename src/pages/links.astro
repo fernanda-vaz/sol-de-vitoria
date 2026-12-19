@@ -1,5 +1,4 @@
 ---
-import { home } from '../content/home'
 import Base from '../layouts/Base.astro'
 import { site } from '../content/site'
 import { links, bio, rodape } from '../content/links'
@@ -9,7 +8,7 @@ import Carta from '../components/ui/Carta.astro'
 import ItemLink from '../components/ui/ItemLink.astro'
 import Marca from '../components/ui/Marca.astro'
 import '../styles/links.css'
-const perfil = site.fotos[0]
+const { perfil } = site.fotos
 ---
 
 <Base titulo={bio.titulo} descricao={bio.descricao}>
@@ -36,7 +35,7 @@ const perfil = site.fotos[0]
         />
       </div>
       <h1 class="font-display text-display leading-none">{site.nome}</h1>
-      <p class="text-nevoa mt-2">{home.assinatura}</p>
+      <p class="text-nevoa mt-2">{site.assinatura}</p>
       <nav aria-label={bio.navegacao} class="w-full mt-6">
         <ul class="space-y-3">
           {links.map((item, i) => (

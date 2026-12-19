@@ -1,0 +1,33 @@
+---
+import { home } from '../content/home'
+import { site } from '../content/site'
+import { ui } from '../content/ui'
+import { whatsapp } from '../lib/whatsapp'
+import Botao from './ui/Botao.astro'
+const textos = home.contato
+---
+
+<section id="contato" class="bg-noite-2">
+  <div class="bloco grid gap-12 md:grid-cols-2">
+    <div>
+      <h2 class="titulo mb-6">{textos.titulo}</h2>
+      <div class="flex flex-wrap gap-2">
+        <Botao tipo="whats" href={whatsapp()}>
+          {textos.whatsapp}
+        </Botao>
+        <Botao tipo="texto" href={site.instagram}>
+          {`${textos.instagram} ${ui.icones.externo}`}
+        </Botao>
+      </div>
+    </div>
+    <div>
+      <h3 class="font-display text-subtitulo mb-4">{textos.faq}</h3>
+      {textos.duvidas.map(({ pergunta, resposta }) => (
+        <details class="divisao">
+          <summary class="py-4 min-h-toque">{pergunta}</summary>
+          <p class="pb-6 text-nevoa">{resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
