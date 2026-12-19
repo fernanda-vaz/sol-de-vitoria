@@ -1,6 +1,6 @@
 ---
 import { home } from '../content/home'
-import { simbolos } from '../content/simbolos'
+import { cartasTiragens } from '../content/cartas'
 import { tiragens } from '../content/tiragens'
 import { ui } from '../content/ui'
 import Secao from './ui/Secao.astro'
@@ -28,13 +28,14 @@ const setas = [
   </div>
   <div
     data-trilho
+    data-revelar
     data-lenis-prevent-horizontal
-    class="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-4 md:overflow-visible md:snap-none md:grid md:grid-cols-2 xl:grid-cols-4"
+    class="flex snap-x snap-mandatory gap-4 overflow-x-auto motion-safe:scroll-smooth overscroll-x-contain pb-4 md:overflow-visible md:snap-none md:grid md:grid-cols-2 xl:grid-cols-4"
   >
     {tiragens.map((item, i) => (
       <Tiragem
         item={item}
-        simbolo={simbolos[i % simbolos.length]}
+        carta={cartasTiragens[i % cartasTiragens.length]}
         destino="#agenda"
         class="shrink-0 basis-11/12 snap-start"
       />

@@ -1,6 +1,6 @@
 ---
 import type { Tiragem } from '../../content/tiragens'
-import type { NomeSimbolo } from '../../content/simbolos'
+import type { NomeCarta } from '../../content/cartas'
 import { home } from '../../content/home'
 import { mensagens } from '../../content/mensagens'
 import { ui } from '../../content/ui'
@@ -8,14 +8,14 @@ import { preco } from '../../lib/formatar'
 import { whatsapp } from '../../lib/whatsapp'
 import Botao from './Botao.astro'
 import Disposicao from './Disposicao.astro'
-import Simbolo from './Simbolo.astro'
+import Carta from './Carta.astro'
 interface Props {
   item: Tiragem
-  simbolo: NomeSimbolo
+  carta: NomeCarta
   destino: string
   class?: string
 }
-const { item, simbolo, destino, class: classe } = Astro.props
+const { item, carta, destino, class: classe } = Astro.props
 ---
 
 <article
@@ -23,7 +23,7 @@ const { item, simbolo, destino, class: classe } = Astro.props
   class:list={['flex flex-col gap-4 rounded-carta bg-noite-2 p-6', classe]}
 >
   <div class="flex items-center justify-between text-ouro">
-    <Simbolo nome={simbolo} />
+    <Carta carta={carta} mini />
     <span class="rotulo">{`${item.quantidadeCartas} ${ui.cartas}`}</span>
   </div>
   <h3 class="font-display text-subtitulo leading-tight">{item.nome}</h3>
@@ -32,8 +32,10 @@ const { item, simbolo, destino, class: classe } = Astro.props
   </p>
   <p class="text-nevoa mb-auto">{item.indicacao}</p>
   <Disposicao quantidade={item.quantidadeCartas} />
-  <Botao href={destino}>{ui.escolher}</Botao>
-  <Botao tipo="texto" href={whatsapp(mensagens.tiragem(item.nome))}>
-    {home.tiragens.perguntar}
-  </Botao>
+  <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+    <Botao href={destino}>{ui.escolher}</Botao>
+    <Botao tipo="texto" href={whatsapp(mensagens.tiragem(item.nome))}>
+      {home.tiragens.perguntar}
+    </Botao>
+  </div>
 </article>

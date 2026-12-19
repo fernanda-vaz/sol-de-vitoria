@@ -1,50 +1,42 @@
 ---
-import type { NomeSimbolo } from '../../content/simbolos'
-import Simbolo from './Simbolo.astro'
+// Carta real do baralho, com duas faces para poder virar. Os estilos ficam em tokens.css.
+import { Image } from 'astro:assets'
+import type { HTMLAttributes } from 'astro/types'
+import { descricaoCarta, type NomeCarta } from '../../content/cartas'
+import { imagensCartas } from '../../lib/cartas'
 interface Props {
-  frente?: boolean
+  carta?: NomeCarta
+  verso?: boolean
   mini?: boolean
-  nome?: string
-  simbolo?: NomeSimbolo
+  /** Descreve a carta para leitores de tela; sem isso ela é decorativa. */
+  descrita?: boolean
+  /** Carrega com prioridade: só para a carta do topo da página. */
+  prioridade?: boolean
+  sizes?: string
+  class?: HTMLAttributes<'span'>['class']
 }
-const { frente, mini, nome, simbolo = 'estrela' } = Astro.props
+const {
+  carta = 'sol',
+  verso,
+  mini,
+  descrita,
+  prioridade,
+  sizes = mini ? '48px' : '(min-width: 768px) 300px, 46vw',
+  class: classe = mini ? 'w-12' : 'w-carta',
+} = Astro.props
 ---
 
-<span
-  aria-hidden="true"
-  class:list={[
-    'carta relative block aspect-carta max-w-full',
-    mini ? 'w-12' : 'w-carta',
-    { frente },
-  ]}
->
-  <span class="bg-petroleo text-ouro">
-    <svg viewBox="0 0 100 160" class="w-full" fill="none" stroke="currentColor">
-      <path d="M50 6 94 80 50 154 6 80Z M50 18 86 80 50 142 14 80Z" />
-      {Array.from({ length: 24 }, (_, i) => (
-        <path d="M50 64V52" transform={`rotate(${15 * i} 50 80)`} />
-      ))}
-      <circle cx="50" cy="80" r="12" fill="currentColor" />
-    </svg>
-  </span>
-  <span class="bg-pergaminho text-vinho">
-    <Simbolo nome={simbolo} />
-    {!mini && nome && <span class="font-display">{nome}</span>}
+<span class:list={['carta', { verso }, classe]} aria-hidden={descrita ? undefined : 'true'}>
+  <span class="carta-giro">
+    <Image
+      src={imagensCartas[carta]}
+      alt={descrita ? descricaoCarta(carta) : ''}
+      widths={mini ? [96, 144] : [240, 360, 480, 720]}
+      sizes={sizes}
+      class="carta-frente"
+      loading={prioridade ? 'eager' : 'lazy'}
+      fetchpriority={prioridade ? 'high' : undefined}
+    />
+    <span class="carta-verso"></span>
   </span>
 </span>
-<style>
-  @reference "../../styles/tokens.css";
-  .carta {
-    transform-style: preserve-3d;
-  }
-  .carta > span {
-    @apply absolute inset-0 flex flex-col items-center justify-center rounded-carta border border-ouro overflow-hidden;
-    backface-visibility: hidden;
-    outline: var(--linha) solid currentColor;
-    outline-offset: calc(-1 * var(--spacing));
-  }
-  .frente,
-  .carta > span + span {
-    transform: rotateY(180deg);
-  }
-</style>

@@ -9,12 +9,11 @@ import Depoimento from '../components/ui/Depoimento.astro'
 import ItemLink from '../components/ui/ItemLink.astro'
 import SeletorDia from '../components/ui/SeletorDia.astro'
 import SeletorHorario from '../components/ui/SeletorHorario.astro'
-import Simbolo from '../components/ui/Simbolo.astro'
 import Tiragem from '../components/ui/Tiragem.astro'
 import { agenda } from '../content/agenda'
 import { depoimentos } from '../content/depoimentos'
 import { estilo } from '../content/estilo'
-import { simbolos } from '../content/simbolos'
+import { cartasTiragens, nomesCartas } from '../content/cartas'
 import { site } from '../content/site'
 import { tiragens } from '../content/tiragens'
 import { ui } from '../content/ui'
@@ -108,21 +107,21 @@ const numero = (id: keyof typeof secoes) => ids.indexOf(id) + 1
     <SecaoGuia id="cartas" titulo={secoes.cartas} numero={numero('cartas')}>
       <div class="flex items-center justify-between gap-2">
         <figure class="min-w-0 text-center">
-          <Carta nome={estilo.estrela} />
-          <figcaption class="mt-2 text-rotulo">{estilo.faces.verso}</figcaption>
-        </figure>
-        <figure class="min-w-0 text-center">
-          <Carta frente nome={estilo.estrela} />
+          <Carta carta="estrela" />
           <figcaption class="mt-2 text-rotulo">{estilo.faces.frente}</figcaption>
         </figure>
         <figure class="min-w-0 text-center">
-          <Carta mini nome={estilo.estrela} />
+          <Carta verso />
+          <figcaption class="mt-2 text-rotulo">{estilo.faces.verso}</figcaption>
+        </figure>
+        <figure class="min-w-0 text-center">
+          <Carta carta="estrela" mini />
           <figcaption class="mt-2 text-rotulo">{estilo.faces.miniatura}</figcaption>
         </figure>
       </div>
-      <div class="flex justify-between text-ouro">
-        {simbolos.map((nome) => (
-          <Simbolo nome={nome} />
+      <div class="flex justify-between">
+        {nomesCartas.map((nome) => (
+          <Carta carta={nome} mini />
         ))}
       </div>
     </SecaoGuia>
@@ -148,7 +147,7 @@ const numero = (id: keyof typeof secoes) => ids.indexOf(id) + 1
     <SecaoGuia id="tiragens" titulo={secoes.tiragens} numero={numero('tiragens')}>
       <div class="grid gap-4 md:grid-cols-2">
         {tiragens.slice(0, 2).map((item, i) => (
-          <Tiragem item={item} simbolo={simbolos[i]} destino="#agenda" />
+          <Tiragem item={item} carta={cartasTiragens[i]} destino="#agenda" />
         ))}
       </div>
     </SecaoGuia>
