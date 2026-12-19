@@ -1,0 +1,6 @@
+<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+<rect width="64" height="64" rx="14" fill="#1c1613"/>
+<g fill="#eba31b"><circle cx="32" cy="32" r="13"/>
+<path id="raios" d="M29 16 32 4 35 16ZM29 48 32 60 35 48ZM16 29 4 32 16 35ZM48 29 60 32 48 35Z"/>
+<use href="#raios" transform="rotate(30 32 32)"/><use href="#raios" transform="rotate(60 32 32)"/></g>
+</svg>

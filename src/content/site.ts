@@ -3,6 +3,12 @@ export const site = {
   atividade: 'Cartomante de baralho cigano',
   instagram: 'https://www.instagram.com/rayssavitoriaterapias/',
   whatsapp: '5561981574604',
+  enderecoVercel: 'https://dist-flame-eta-ns0458o710.vercel.app',
+  descricao:
+    'Conheça as leituras de baralho cigano de Rayssa Vitória, veja as tiragens e consulte os horários de atendimento pelo WhatsApp.',
+  imagemAlt: 'Sol de Vitória, de Rayssa Vitória, com cinco cartas de baralho cigano em leque.',
+  areaAtendida: null as string | null, // TODO Confirmar a região antes de publicar.
+  pular: 'Pular para o conteúdo',
   dominio: null as string | null, // TODO Confirmar domínio.
   // TODO Substituir os exemplos antes de publicar.
   demonstracao: true,
@@ -44,7 +50,7 @@ export const site = {
     },
   ],
   privacidade:
-    'Você escolhe o horário sem preencher um cadastro. A conversa de agendamento acontece no WhatsApp.',
+    'Você escolhe o horário sem preencher um cadastro. A conversa de agendamento acontece no WhatsApp. Usamos o Vercel Web Analytics para contar visitas e entender quais páginas são acessadas.',
   agenda: {
     fuso: 'America/Sao_Paulo',
     dias: 14,
