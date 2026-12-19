@@ -1,20 +1,27 @@
 import type { Tiragem } from '../content/tiragens'
+import { mensagens } from '../content/mensagens'
 import { site } from '../content/site'
-export function whatsapp(mensagem = site.mensagens.contato) {
+import { diaPorExtenso, horaCurta } from './formatar'
+
+export function whatsapp(mensagem = mensagens.contato) {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`
 }
 
 export function agendamento(tiragem: Tiragem, instante: number) {
-  const timeZone = site.agenda.fuso
-  const data = new Date(instante)
-  const dia = data.toLocaleDateString('pt-BR', {
-    timeZone,
-    weekday: 'long',
-    day: '2-digit',
-    month: '2-digit',
-  })
-  const hora = data
-    .toLocaleTimeString('pt-BR', { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
-    .replace(':', 'h')
-  return whatsapp(site.mensagens.agendamento(tiragem.nome, tiragem.duracaoMinutos, dia, hora))
+  return whatsapp(
+    mensagens.agendamento(
+      tiragem.nome,
+      tiragem.duracaoMinutos,
+      diaPorExtenso(instante),
+      horaCurta(instante),
+    ),
+  )
+}
+
+/** Abre o link em nova aba sem dar acesso à página de origem; cai para a mesma aba se bloqueado. */
+export function abrirEmNovaAba(url: string) {
+  const aba = window.open('about:blank', '_blank')
+  if (!aba) return window.location.assign(url)
+  aba.opener = null
+  aba.location.replace(url)
 }

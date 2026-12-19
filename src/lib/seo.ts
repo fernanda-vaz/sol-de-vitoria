@@ -1,12 +1,12 @@
 import { site } from '../content/site'
 import { tiragens } from '../content/tiragens'
+import { preco } from './formatar'
 
 export const origem = new URL(site.dominio ?? site.enderecoVercel).origin
 export const absoluto = (caminho: string) => new URL(caminho, origem).href
 export const imagem = absoluto('/og-image.png')
 export function servico() {
-  const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' })
-  const valores = tiragens.map((t) => t.precoCentavos / 100)
+  const valores = tiragens.map((t) => t.precoCentavos)
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
@@ -19,9 +19,7 @@ export function servico() {
     ...(!site.demonstracao && site.areaAtendida && { areaServed: site.areaAtendida }),
     ...(!site.demonstracao &&
       valores.length > 0 && {
-        priceRange: [Math.min(...valores), Math.max(...valores)]
-          .map((v) => preco.format(v))
-          .join(' – '),
+        priceRange: [Math.min(...valores), Math.max(...valores)].map(preco).join(' – '),
       }),
   }
 }
