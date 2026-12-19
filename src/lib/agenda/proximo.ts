@@ -8,8 +8,7 @@ export async function proximoHorario() {
     const resposta = await fetch('/api/disponibilidade?dias=' + site.agenda.dias, {
       signal: AbortSignal.timeout(10000),
     })
-    if (!resposta.ok || resposta.headers.get('X-Agenda') === 'simulada' || !tiragens.length)
-      return ''
+    if (!resposta.ok || resposta.headers.has('X-Agenda') || !tiragens.length) return ''
     const curta = tiragens.reduce((a, b) => (a.duracaoMinutos <= b.duracaoMinutos ? a : b))
     const [primeiro] = gerarHorarios(await resposta.json(), curta.duracaoMinutos, Date.now())
     if (primeiro === undefined) return ''

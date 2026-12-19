@@ -31,5 +31,7 @@ export const home = {
   vazio: 'Nenhum horário disponível para esta tiragem nos próximos 14 dias.',
   ocupado: 'Esse horário não está mais disponível. Escolha outro.',
   enviar: 'Enviar no WhatsApp',
+  testeLocal:
+    'Teste local com uma cópia da disponibilidade do Google Agenda. Os horários não são atualizados automaticamente. Não envie a mensagem de teste.',
   simulado: 'Demonstração com horários fictícios. Não envie a mensagem de teste.',
 }

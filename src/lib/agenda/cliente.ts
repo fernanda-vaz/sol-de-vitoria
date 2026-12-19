@@ -116,7 +116,10 @@ export function iniciarAgenda(raiz: HTMLElement) {
       )
       if (!resposta.ok) throw new Error()
       livres = await resposta.json()
-      pegar('[data-mock]').hidden = resposta.headers.get('X-Agenda') !== 'simulada'
+      const modo = resposta.headers.get('X-Agenda')
+      const teste = pegar('[data-mock]')
+      teste.hidden = !modo
+      teste.textContent = modo === 'teste-local' ? home.testeLocal : home.simulado
       desenhar()
       if (abrir && anterior !== undefined && escolhido === anterior && id === modalidade.value) {
         const url = agendamento(tiragem(), anterior)

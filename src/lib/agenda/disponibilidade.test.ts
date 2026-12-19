@@ -94,3 +94,24 @@ it('impede o cache da consulta de confirmação', async () => {
   expect(r.status).toBe(200)
   expect(r.headers.get('Cache-Control')).toBe('no-store')
 })
+it('usa somente a ocupação local no expediente de teste e impede cache', async () => {
+  const dados = {
+    captura: agora,
+    ocupados: [{ inicio: instanteLocal(dia, '15:00'), fim: instanteLocal(dia, '16:00') }],
+  }
+  const config = { AGENDA_TESTE_LOCAL: JSON.stringify(dados) }
+  const r = await pedir(config)
+  expect(r.headers.get('X-Agenda')).toBe('teste-local')
+  expect(r.headers.get('Cache-Control')).toBe('private, no-store')
+  expect(await r.json()).toEqual([
+    { inicio: instanteLocal(dia, '14:00'), fim: instanteLocal(dia, '14:45') },
+    { inicio: instanteLocal(dia, '16:15'), fim: instanteLocal(dia, '20:00') },
+  ])
+  expect(listar).not.toHaveBeenCalled()
+  for (const VERCEL_ENV of ['preview', 'production'])
+    expect((await pedir({ ...config, VERCEL_ENV })).status).toBe(503)
+  expect(
+    (await pedir({ AGENDA_TESTE_LOCAL: JSON.stringify({ ...dados, captura: agora - 86400000 }) }))
+      .status,
+  ).toBe(503)
+})
