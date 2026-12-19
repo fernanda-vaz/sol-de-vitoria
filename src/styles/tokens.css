@@ -149,7 +149,6 @@
     0 0 120px -20px color-mix(in srgb, var(--color-ouro) 28%, transparent);
   --altura-mesa: 144px;
   --miniatura: clamp(14px, 1.25vw, 20px);
-  --dur-respiro: 4800ms;
 }
 .carta {
   display: block;
@@ -204,40 +203,36 @@
 .carta.verso .carta-giro {
   transform: rotateY(180deg);
 }
-[data-leque] button {
-  position: absolute;
-  left: 34.64%;
-  top: 15.61%;
-  width: 30.72%;
-  height: 66.83%;
-  transform-origin: 50% 124.45%;
-  perspective: var(--perspectiva);
-  border-radius: var(--radius-carta);
+.viajante {
+  width: var(--largura-viajante);
+  transform: rotate(var(--inclinacao));
+  will-change: transform;
 }
-[data-leque] button:is(.escolhida, :focus-visible) {
+.viajante .carta-frente {
+  box-shadow: var(--sombra-viajante);
+}
+.leque {
+  --l: var(--largura-leque);
+  position: relative;
+  height: calc(var(--l) * 1.85);
+}
+.leque button {
+  position: absolute;
+  top: 0;
+  left: calc(50% - var(--l) / 2);
+  width: var(--l);
+  transform-origin: 50% 160%;
+  transform: rotate(var(--angulo));
+  border-radius: var(--radius-face);
+}
+.leque button:is(.escolhida, :focus-visible) {
   z-index: 2;
 }
-[data-giro],
-[data-giro] > svg,
-[data-frente] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  backface-visibility: hidden;
+.leque button.escolhida {
+  translate: 0 -10%;
 }
-[data-giro] {
-  transform-style: preserve-3d;
-  backface-visibility: visible;
-}
-[data-frente] {
-  @apply grid place-items-center bg-pergaminho text-vinho rounded-carta border border-ouro;
-  transform: rotateY(180deg);
-  outline: var(--linha) solid currentColor;
-  outline-offset: calc(-2 * var(--spacing));
-}
-.escolhida [data-giro] {
-  transform: rotateY(180deg);
+.leque [data-aguardando] .carta {
+  visibility: hidden;
 }
 [data-momento] {
   min-height: 3lh;
@@ -260,8 +255,8 @@
   max-width: calc(var(--spacing) * 10);
   aspect-ratio: var(--aspect-carta);
   border: var(--linha) solid var(--color-ouro);
-  background: var(--color-petroleo);
-  border-radius: var(--radius-campo);
+  background: color-mix(in srgb, var(--color-petroleo) 40%, var(--color-noite));
+  border-radius: var(--radius-peca);
 }
 .peca::after {
   content: '';
@@ -304,8 +299,13 @@
   @view-transition {
     navigation: auto;
   }
-  [data-giro] {
-    transition: transform var(--dur-lenta) var(--ease-virar);
+  .leque button {
+    transition: translate var(--dur-media) var(--ease-suave);
+  }
+  @media (hover: hover) {
+    .leque button:enabled:hover {
+      translate: 0 -5%;
+    }
   }
   /* Estados de toque, foco e seleção mudam aos poucos, nunca de uma vez. */
   a,
@@ -389,6 +389,10 @@
     transition:
       rotate var(--dur-media) var(--ease-suave),
       translate var(--dur-media) var(--ease-suave);
+  }
+  /* Abertura: o conteúdo espera a carta virar. A classe sai por script ou por tempo limite. */
+  .abrindo :is([data-entrada], [data-viajante]) {
+    opacity: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

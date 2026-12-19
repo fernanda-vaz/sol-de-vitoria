@@ -1,21 +1,29 @@
 ---
-// Camadas das animações A1 (preloader) e A9 (poeira); ficam ocultas até o script de movimento.
-import { site } from '../content/site'
-import Carta from './ui/Carta.astro'
+// A1: decide, antes do primeiro desenho, se a abertura toca. A classe `abrindo` esconde o
+// conteúdo do topo até a carta virar (lib/motion/abertura.ts). Se o script de movimento
+// não carregar, o tempo limite devolve o conteúdo.
 ---
 
-<div
-  data-abertura
-  hidden
-  aria-hidden="true"
-  class="fixed inset-0 z-50 bg-noite pointer-events-none flex-col items-center justify-center gap-6"
->
-  <Carta mini />
-  <span class="font-display text-titulo">{site.marca}</span>
-</div>
-<canvas
-  data-poeira
-  hidden
-  aria-hidden="true"
-  class="fixed inset-0 size-full pointer-events-none"
-></canvas>
+<script is:inline>
+  ;(() => {
+    const CHAVE = 'sol-abertura'
+    const LIMITE = 3000
+    try {
+      const interna = document.referrer && new URL(document.referrer).origin === location.origin
+      if (
+        matchMedia('(prefers-reduced-motion: reduce)').matches ||
+        interna ||
+        location.hash ||
+        scrollY ||
+        sessionStorage.getItem(CHAVE)
+      )
+        return
+      sessionStorage.setItem(CHAVE, '1')
+      const raiz = document.documentElement
+      raiz.classList.add('abrindo')
+      setTimeout(() => raiz.classList.remove('abrindo'), LIMITE)
+    } catch {
+      // Sem sessionStorage (navegação privada restrita) a abertura é dispensada.
+    }
+  })()
+</script>

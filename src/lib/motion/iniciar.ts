@@ -3,14 +3,13 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { SplitText } from 'gsap/SplitText'
 import { Flip } from 'gsap/Flip'
 import { titulos } from './titulos'
+import { viagem } from './viagem'
 import { revelar } from './revelar'
 import { passos } from './passos'
 import { leitura } from './leitura'
-import { leque } from './leque'
 import { tiragens } from './tiragens'
 import { horarios } from './horarios'
 import { retrato } from './retrato'
-import { constelacao } from './constelacao'
 import { abertura } from './abertura'
 import { brilho } from './brilho'
 
@@ -31,21 +30,27 @@ export function iniciar() {
   media.add('(prefers-reduced-motion: no-preference)', () => {
     const controle = new AbortController()
     const { signal } = controle
+    // A viagem da carta só começa com a carta em repouso, depois da abertura.
+    const iniciarViagem = () => void executar('viagem', () => viagem(signal))
+    let limparAbertura: Limpeza = undefined
+    try {
+      limparAbertura = abertura(iniciarViagem)
+    } catch (erro) {
+      console.warn('Animação "abertura" desativada', erro)
+      document.documentElement.classList.remove('abrindo')
+      iniciarViagem()
+    }
     const limpezas = [
+      limparAbertura,
       executar('titulos', titulos),
       executar('revelar', revelar),
       executar('passos', passos),
       executar('leitura', leitura),
-      executar('leque', leque),
       executar('tiragens', () => tiragens(signal)),
       executar('horarios', () => horarios(signal)),
       executar('retrato', retrato),
-      executar('constelacao', constelacao),
-      executar('abertura', abertura),
       executar('brilho', () => brilho(signal)),
     ]
-    if (navigator.hardwareConcurrency > 4)
-      void import('./poeira').then((m) => m.poeira(signal)).catch(() => {})
     return () => {
       controle.abort()
       for (const limpar of limpezas) limpar?.()

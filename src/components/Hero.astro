@@ -3,17 +3,14 @@ import { home } from '../content/home'
 import { site } from '../content/site'
 import { ui } from '../content/ui'
 import Botao from './ui/Botao.astro'
-import Leque from './Leque.astro'
+import Carta from './ui/Carta.astro'
 ---
 
 <section
   id="inicio"
-  class="abertura margens mx-auto max-w-site divisao grid content-center items-center gap-6 py-8 text-center md:grid-cols-2 md:py-18 md:text-left"
+  class="abertura margens relative z-10 mx-auto max-w-site divisao grid content-center items-center gap-10 pt-8 text-center md:grid-cols-2 md:py-18 md:text-left"
 >
-  <div class="md:order-last">
-    <Leque />
-  </div>
-  <div class="space-y-6">
+  <div data-entrada class="space-y-6">
     <p class="rotulo text-ouro">{site.assinatura}</p>
     <h1 class="font-display text-display leading-none">{site.nome}</h1>
     <p class="max-w-leitura">{site.chamada}</p>
@@ -24,5 +21,11 @@ import Leque from './Leque.astro'
       </span>
     </Botao>
     {site.demonstracao && <p class="text-rotulo text-nevoa">{home.aviso}</p>}
+  </div>
+  <!-- A carta parte daqui e pousa no centro do leque (lib/motion/viagem.ts). -->
+  <div class="grid place-items-center">
+    <div data-viajante class="viajante">
+      <Carta carta="sol" descrita prioridade class="w-full" />
+    </div>
   </div>
 </section>

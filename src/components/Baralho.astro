@@ -1,0 +1,31 @@
+---
+// Leque de cartas reais logo abaixo do hero. A carta do hero viaja até o centro dele
+// (lib/motion/viagem.ts) e cada carta pode ser tocada para mostrar sua mensagem.
+import { cartas, leque } from '../content/cartas'
+import { movimento } from '../content/movimento'
+import { ui } from '../content/ui'
+import Carta from './ui/Carta.astro'
+---
+
+<section class="margens mx-auto max-w-site pb-18 text-center" aria-label={movimento.leque}>
+  <div data-leque class="leque">
+    {leque.map(({ carta, angulo }) => (
+      <button
+        disabled
+        type="button"
+        data-carta={carta}
+        data-mensagem={cartas[carta].nome + ui.separador + cartas[carta].texto}
+        aria-pressed="false"
+        aria-label={`${movimento.escolher} ${cartas[carta].nome}`}
+        style={`--angulo:${angulo}deg`}
+      >
+        <Carta carta={carta} class="w-full" sizes="(min-width: 768px) 190px, 27vw" />
+      </button>
+    ))}
+  </div>
+  <p data-momento aria-live="polite" class="mx-auto max-w-leitura text-nevoa"></p>
+</section>
+<script>
+  import { iniciarLeque } from '../lib/ui/momento'
+  iniciarLeque()
+</script>

@@ -3,8 +3,8 @@ import Base from '../layouts/Base.astro'
 import { home } from '../content/home'
 import Abertura from '../components/Abertura.astro'
 import Agenda from '../components/Agenda.astro'
+import Baralho from '../components/Baralho.astro'
 import ComoFunciona from '../components/ComoFunciona.astro'
-import Constelacao from '../components/Constelacao.astro'
 import Contato from '../components/Contato.astro'
 import Depoimentos from '../components/Depoimentos.astro'
 import Hero from '../components/Hero.astro'
@@ -21,9 +21,9 @@ import Cabecalho from '../components/ui/Cabecalho.astro'
   <Cabecalho itens={home.menu} />
   <main id="conteudo" tabindex="-1">
     <Hero />
+    <Baralho />
     <Sobre />
     <ComoFunciona />
-    <Constelacao />
     <Tiragens />
     <Depoimentos />
     <Agenda />
