@@ -293,7 +293,7 @@ Regras de implementação:
 
 - O texto passa por `encodeURIComponent`; o número fica em `site.ts`, só dígitos, com o código 55.
 - O botão “Enviar no WhatsApp” só fica ativo com tiragem e horário selecionados.
-- Abaixo do botão, uma linha avisa: “O horário é confirmado pela Rayssa na conversa.”
+- Abaixo do botão, uma linha avisa: “O horário é confirmado na conversa.”
 - O link abre em nova aba com `rel="noopener"`; no celular isso abre o aplicativo.
 
 ## Página de links para a bio

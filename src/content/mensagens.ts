@@ -10,5 +10,5 @@ Tiragem: ${nome} (${minutos} min)
 Dia: ${dia}
 Horário: ${horario}
 Meu nome é `,
-  confirmacao: 'O horário é confirmado pela Rayssa na conversa.',
+  confirmacao: 'O horário é confirmado na conversa.',
 }
