@@ -1,0 +1,43 @@
+---
+import { home } from '../content/home'
+import { tiragens } from '../content/tiragens'
+import { ui } from '../content/estilo'
+import { whatsapp } from '../lib/whatsapp'
+import Botao from './ui/Botao.astro'
+import SeletorDia from './ui/SeletorDia.astro'
+import ChipHorario from './ui/ChipHorario.astro'
+---
+
+<section id="agenda" class="bloco divisao grid gap-8 md:grid-cols-2">
+  <div>
+    <h2 class="titulo mb-4">{home.agenda}</h2>
+    <p class="max-w-leitura text-nevoa">{home.simulacao}</p>
+  </div>
+  <div class="min-w-0 space-y-6">
+    <label class="block">
+      {home.modalidade}
+      <select
+        id="modalidade"
+        class="mt-2 block w-full bg-noite-2 rounded-campo border border-nevoa min-h-12 px-3"
+      >
+        {tiragens.map((t) => (
+          <option value={t.id}>
+            {t.nome} · {t.duracaoMinutos} min
+          </option>
+        ))}
+      </select>
+    </label>
+    <SeletorDia dias={home.dias} selecionado={home.dias[0]} grupo="dia" />
+    <fieldset>
+      <legend>{ui.hora}</legend>
+      <div class="flex gap-3 flex-wrap mt-3">
+        {home.horarios.map((h) => (
+          <ChipHorario valor={h} grupo="hora" />
+        ))}
+      </div>
+    </fieldset>
+    <Botao tipo="whats" externo href={whatsapp()}>
+      {home.whatsapp}
+    </Botao>
+  </div>
+</section>

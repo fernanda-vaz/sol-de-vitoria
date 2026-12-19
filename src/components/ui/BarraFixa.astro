@@ -22,10 +22,10 @@ const { destino, apos } = Astro.props
     if (inicio && alvo) {
       const atualizar = () => {
         barra.hidden =
-          inicio.getBoundingClientRect().bottom > 0 ||
+          inicio.getBoundingClientRect().bottom > 1 ||
           alvo.getBoundingClientRect().top < window.innerHeight
       }
-      const observer = new IntersectionObserver(atualizar)
+      const observer = new IntersectionObserver(atualizar, { rootMargin: '-1px 0px 0px' })
       observer.observe(inicio)
       observer.observe(alvo)
       atualizar()

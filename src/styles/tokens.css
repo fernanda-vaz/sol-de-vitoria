@@ -105,3 +105,19 @@
     @apply border-ouro;
   }
 }
+@theme static {
+  --breakpoint-xl: 1200px;
+  --text-subtitulo: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  --container-site: 1440px;
+  --altura-abertura: calc(
+    100svh - max(var(--spacing-toque), var(--text-titulo) * 1.25) - var(--spacing) * 8
+  );
+}
+@layer components {
+  .bloco {
+    @apply max-w-site mx-auto px-margem py-18 md:px-12 xl:py-28;
+  }
+  .abertura {
+    min-height: var(--altura-abertura);
+  }
+}

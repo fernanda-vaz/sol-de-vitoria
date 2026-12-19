@@ -1,24 +1,130 @@
 ---
 import Base from '../layouts/Base.astro'
+import { Picture } from 'astro:assets'
+import retrato from '../assets/sobre.png'
 import { site } from '../content/site'
+import { home } from '../content/home'
+import { ui } from '../content/estilo'
+import { depoimentos } from '../content/depoimentos'
+import { whatsapp } from '../lib/whatsapp'
+import Cabecalho from '../components/ui/Cabecalho.astro'
+import BarraFixa from '../components/ui/BarraFixa.astro'
+import Depoimento from '../components/ui/Depoimento.astro'
+import Botao from '../components/ui/Botao.astro'
+import Leque from '../components/Leque.astro'
+import Tiragens from '../components/Tiragens.astro'
+import Agenda from '../components/Agenda.astro'
 ---
 
 <Base>
-  <main class="flex min-h-svh flex-col items-center justify-center gap-6 px-5 py-12 text-center md:px-12">
-    <svg viewBox="0 0 160 90" class="w-40 text-ouro" aria-hidden="true">
-      <path d="M0 80H160" stroke="currentColor" />
-      <path d="M42 80a38 38 0 0 1 76 0" fill="currentColor" />
-      {Array.from({ length: 15 }, (_, i) => (
-        <path
-          d={i % 2 ? 'M78 35L80 6L82 35Z' : 'M78 35L80 20L82 35Z'}
-          transform={`rotate(${(i - 7) * 11.25} 80 80)`}
-          fill="currentColor"
+  <div id="topo" class="max-w-site mx-auto">
+    <Cabecalho itens={home.menu} />
+  </div>
+  <main>
+    <section
+      id="inicio"
+      class="abertura margens mx-auto max-w-site divisao grid content-center items-center gap-6 py-8 text-center md:grid-cols-2 md:py-18 md:text-left"
+    >
+      <div class="md:order-last">
+        <Leque />
+      </div>
+      <div class="space-y-6">
+        <p class="rotulo text-ouro">{home.assinatura}</p>
+        <h1 class="font-display text-display leading-none">{site.nome}</h1>
+        <p class="max-w-leitura">{site.chamada}</p>
+        <Botao href="#agenda">
+          {ui.botoes[0]}{' '}
+          <span class="ml-4" aria-hidden="true">
+            ↓
+          </span>
+        </Botao>
+        {site.demonstracao && <p class="text-rotulo text-nevoa">{home.aviso}</p>}
+      </div>
+    </section>
+    <section id="sobre" class="bg-pergaminho text-noite">
+      <div class="bloco grid items-center gap-8 md:grid-cols-2 xl:gap-18">
+        <Picture
+          src={retrato}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          widths={[320, 480, 640]}
+          sizes="(min-width: 768px) 42vw, 90vw"
+          alt={site.fotos[1].alt}
+          class="w-full max-w-md mx-auto rounded-carta"
+          loading="lazy"
         />
-      ))}
-    </svg>
-    <p class="text-rotulo font-semibold tracking-rotulo text-ouro uppercase">{site.nome}</p>
-    <h1 class="font-display text-display leading-none">{site.marca}</h1>
-    <p class="max-w-[42ch]">{site.chamada}</p>
-    {site.demonstracao && <small class="text-rotulo text-nevoa">{site.avisoDemonstracao}</small>}
+        <div class="space-y-4 max-w-leitura">
+          <p class="rotulo text-petroleo">{home.sobre}</p>
+          <h2 class="titulo">{site.nome}</h2>
+          {site.historia.map((t) => (
+            <p>{t}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+    <section class="bloco">
+      <h2 class="titulo">{home.como}</h2>
+      <ol class="my-8 grid gap-6 md:grid-cols-3">
+        {site.passos.map((p, i) => (
+          <li class="divisao pt-4">
+            <span class="font-display text-titulo text-ouro" aria-hidden="true">
+              0{i + 1}
+            </span>
+            <p>{p}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="text-nevoa">
+        {site.formato} {site.pagamento}
+      </p>
+    </section>
+    <Tiragens />
+    <section class="bloco divisao">
+      <h2 class="titulo mb-8">{home.relatos}</h2>
+      <div class="grid gap-8 md:grid-cols-3">
+        {depoimentos.map((d) => (
+          <Depoimento {...d} />
+        ))}
+      </div>
+    </section>
+    <Agenda />
+    <section id="contato" class="bg-noite-2">
+      <div class="bloco grid gap-12 md:grid-cols-2">
+        <div>
+          <h2 class="titulo mb-6">{home.contato}</h2>
+          <div class="flex flex-wrap gap-2">
+            <Botao tipo="whats" href={whatsapp()} externo>
+              {home.whatsapp}
+            </Botao>
+            <Botao tipo="texto" href={site.instagram} externo>
+              {home.instagram} ↗
+            </Botao>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-display text-subtitulo mb-4">{home.faq}</h3>
+          {site.duvidas.map((d) => (
+            <details class="divisao">
+              <summary class="py-4 min-h-toque">{d.pergunta}</summary>
+              <p class="pb-6 text-nevoa">{d.resposta}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </section>
   </main>
+  <footer class="bloco space-y-6 text-nevoa">
+    <div class="flex flex-wrap justify-between gap-4 items-center text-pergaminho">
+      <span class="font-display text-subtitulo">{site.marca}</span>
+      <Botao tipo="texto" href="#topo">
+        {home.voltar}
+      </Botao>
+    </div>
+    <p class="max-w-leitura">{site.aviso}</p>
+    <details>
+      <summary class="min-h-toque">{home.privacidade}</summary>
+      <p class="max-w-leitura">{site.privacidade}</p>
+    </details>
+  </footer>
+  <BarraFixa apos="inicio" destino="#agenda" />
 </Base>
