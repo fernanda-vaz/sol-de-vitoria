@@ -2,7 +2,7 @@ export const site = {
   nome: 'Rayssa Vitória',
   atividade: 'Cartomante de baralho cigano',
   instagram: 'https://www.instagram.com/rayssavitoriaterapias/',
-  whatsapp: null as string | null, // TODO Receber número com 55 e DDD.
+  whatsapp: '5561981574604',
   dominio: null as string | null, // TODO Confirmar domínio.
   // TODO Substituir os exemplos antes de publicar.
   demonstracao: true,

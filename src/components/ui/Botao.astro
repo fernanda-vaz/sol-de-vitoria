@@ -3,12 +3,15 @@ interface Props {
   href?: string
   tipo?: 'primario' | 'whats' | 'texto'
   disabled?: boolean
+  externo?: boolean
 }
-const { href, tipo = 'primario', disabled } = Astro.props
+const { href, tipo = 'primario', disabled, externo } = Astro.props
 const Tag = href && !disabled ? 'a' : 'button'
 ---
 
 <Tag
+  target={externo ? '_blank' : undefined}
+  rel={externo ? 'noopener' : undefined}
   href={disabled ? undefined : href}
   type={Tag === 'button' ? 'button' : undefined}
   disabled={disabled}
