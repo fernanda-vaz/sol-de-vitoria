@@ -269,11 +269,11 @@
 [data-total='9'] .peca {
   max-width: calc(6 * var(--spacing));
 }
-[data-total='5'] .peca:first-child,
-[data-total='5'] .peca:last-child {
+[data-total='5'][aria-expanded='true'] .peca:first-child,
+[data-total='5'][aria-expanded='true'] .peca:last-child {
   grid-column: 2;
 }
-[data-total='5'] .peca:nth-child(2) {
+[data-total='5'][aria-expanded='true'] .peca:nth-child(2) {
   grid-column: 1;
 }
 [data-total='36'] .mesa {
