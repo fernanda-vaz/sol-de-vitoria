@@ -1,0 +1,25 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+interface Props {
+  grupo: string
+  valor: string
+  selecionado?: boolean
+  indisponivel?: boolean
+  rotulo?: string
+  class?: HTMLAttributes<'label'>['class']
+}
+const { grupo, valor, selecionado, indisponivel, rotulo, class: classe } = Astro.props
+---
+
+<label class:list={['opcao', classe]}>
+  <input
+    class="sr-only"
+    type="radio"
+    name={grupo}
+    value={valor}
+    checked={selecionado}
+    disabled={indisponivel}
+    aria-label={rotulo}
+  />
+  <slot />
+</label>

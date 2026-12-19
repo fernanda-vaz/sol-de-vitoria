@@ -1,0 +1,22 @@
+---
+import { ui } from '../../content/ui'
+import ChipHorario from './ChipHorario.astro'
+interface Props {
+  grupo: string
+  horarios?: { valor: string; selecionado?: boolean; indisponivel?: boolean }[]
+}
+const { grupo, horarios = [] } = Astro.props
+---
+
+<fieldset class="min-w-0">
+  <legend>{ui.hora}</legend>
+  <div data-horas class="mt-3 flex flex-wrap gap-3">
+    {horarios.map((horario) => (
+      <ChipHorario grupo={grupo} {...horario} />
+    ))}
+  </div>
+  <!-- Modelo clonado pelo script da agenda, que monta os horários no navegador. -->
+  <template data-modelo>
+    <ChipHorario grupo={grupo} valor="" />
+  </template>
+</fieldset>

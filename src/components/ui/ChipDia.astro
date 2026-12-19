@@ -1,0 +1,19 @@
+---
+import { rotuloDia } from '../../lib/formatar'
+import Opcao from './Opcao.astro'
+interface Props {
+  dia: string
+  grupo: string
+  selecionado?: boolean
+  indisponivel?: boolean
+}
+const { dia, ...resto } = Astro.props
+const rotulo = rotuloDia(dia)
+---
+
+<Opcao valor={dia} rotulo={rotulo.completo} {...resto} class="shrink-0 flex-col">
+  <span class="rotulo" data-campo="semana">
+    {rotulo.semana}
+  </span>
+  <span data-campo="data">{rotulo.data}</span>
+</Opcao>

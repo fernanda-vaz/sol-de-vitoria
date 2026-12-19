@@ -1,174 +1,133 @@
-import { site } from '../../content/site'
+import { agenda } from '../../content/agenda'
 import { home } from '../../content/home'
 import { tiragens } from '../../content/tiragens'
-import { agendamento } from '../whatsapp'
-import { diaLocal, deslocarDia, gerarHorarios, type Intervalo } from './calculo'
+import { aoVoltarParaPagina, elemento, quandoVisivel } from '../dom'
+import { abrirEmNovaAba, agendamento } from '../whatsapp'
+import { buscarLivres, type ModoAgenda } from './api'
+import { diaLocal, gerarHorarios, proximosDias, type Intervalo } from './calculo'
+import { preservandoFoco, renderizarDias, renderizarHoras } from './render'
+import { ajustarSelecao, type Selecao } from './selecao'
+import { seletoresAgenda as s, TIRAGEM_ESCOLHIDA, type DetalheTiragem } from './seletores'
 
-const timeZone = site.agenda.fuso
-const hora = new Intl.DateTimeFormat('pt-BR', {
-  timeZone,
-  hour: '2-digit',
-  minute: '2-digit',
-  hourCycle: 'h23',
-})
-function opcao(
-  grupo: string,
-  valor: string,
-  descricao: string,
-  ativo: boolean,
-  desabilitado = false,
-) {
-  const label = document.createElement('label')
-  label.className = 'opcao shrink-0 whitespace-pre-line text-center'
-  const input = document.createElement('input')
-  input.type = 'radio'
-  input.name = grupo
-  input.value = valor
-  input.className = 'sr-only'
-  input.checked = ativo
-  input.disabled = desabilitado
-  label.append(input, descricao)
-  return label
+const textos = home.agenda
+
+function elementosDa(raiz: HTMLElement) {
+  return {
+    modalidade: elemento<HTMLSelectElement>(s.modalidade, raiz),
+    dias: elemento(s.dias, raiz),
+    horas: elemento(s.horas, raiz),
+    aviso: elemento(s.aviso, raiz),
+    escolhas: elemento(s.escolhas, raiz),
+    alternativa: elemento(s.alternativa, raiz),
+    tentar: elemento<HTMLButtonElement>(s.tentar, raiz),
+    enviar: elemento<HTMLButtonElement>(s.enviar, raiz),
+    modo: elemento(s.modo, raiz),
+  }
 }
 
 export function iniciarAgenda(raiz: HTMLElement) {
-  const pegar = (seletor: string) => raiz.querySelector<HTMLElement>(seletor)!
-  const modalidade = raiz.querySelector('select')!
-  const dias = pegar('[data-dias]'),
-    horas = pegar('[data-horas]')
-  const aviso = pegar('[role=status]'),
-    escolhas = pegar('[data-escolhas]'),
-    alternativa = pegar('[data-alternativa]')
-  const enviar = raiz.querySelector<HTMLButtonElement>('[data-envio] button')!
-  const tentar = alternativa.querySelector('button')!
+  const el = elementosDa(raiz)
   let livres: Intervalo[] = []
-  let dia = ''
-  let escolhido: number | undefined
+  let selecao: Selecao = { dia: '' }
   let carregando = false
   let iniciou = false
-  const tiragem = () => tiragens[modalidade.selectedIndex]
+
+  const tiragem = () => tiragens.find((t) => t.id === el.modalidade.value) ?? tiragens[0]
+
+  function mostrarEscolhas(temVagas: boolean) {
+    el.escolhas.hidden = !temVagas
+    el.alternativa.hidden = temVagas
+    el.tentar.hidden = false
+  }
+
+  function mostrarModo(modo: ModoAgenda | null) {
+    el.modo.hidden = !modo
+    el.modo.textContent = modo === 'teste-local' ? textos.testeLocal : textos.simulado
+  }
+
+  function mostrarFalha() {
+    livres = []
+    selecao = { ...selecao, escolhido: undefined }
+    mostrarEscolhas(false)
+    el.aviso.textContent = textos.erro
+  }
+
   function desenhar() {
     const agora = Date.now()
-    const hoje = diaLocal(agora)
     const vagas = gerarHorarios(livres, tiragem().duracaoMinutos, agora)
-    const porDia = new Map<string, number[]>()
-    for (const t of vagas) {
-      const chave = diaLocal(t)
-      if (!porDia.has(chave)) porDia.set(chave, [])
-      porDia.get(chave)!.push(t)
-    }
-    const perdeu = escolhido !== undefined && !vagas.includes(escolhido)
-    if (perdeu) escolhido = undefined
-    if (!porDia.has(dia)) dia = diaLocal(vagas[0] ?? agora)
-    escolhas.hidden = !vagas.length
-    alternativa.hidden = !!vagas.length
-    tentar.hidden = false
-    aviso.textContent = [perdeu ? home.ocupado : '', vagas.length ? '' : home.vazio]
+    const ajuste = ajustarSelecao(vagas, selecao, agora)
+    selecao = ajuste.selecao
+    mostrarEscolhas(vagas.length > 0)
+    el.aviso.textContent = [ajuste.perdeu && textos.ocupado, !vagas.length && textos.vazio]
       .filter(Boolean)
       .join(' ')
-    enviar.disabled = escolhido === undefined
-    const foco = raiz.querySelector<HTMLInputElement>('input:focus')
-    const rolagem = dias.scrollLeft
-    dias.replaceChildren()
-    for (let i = 0; i < site.agenda.dias; i++) {
-      const data = deslocarDia(hoje, i)
-      const d = new Date(data + 'T12:00:00Z')
-      const descricao =
-        d.toLocaleDateString('pt-BR', { weekday: 'short', timeZone }) +
-        '\n' +
-        d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone })
-      const label = opcao('dia', data, descricao, data === dia, !porDia.has(data))
-      label
-        .querySelector('input')!
-        .setAttribute('aria-label', d.toLocaleDateString('pt-BR', { dateStyle: 'full', timeZone }))
-      dias.append(label)
-    }
-    dias.scrollLeft = rolagem
-    horas.replaceChildren(
-      ...(porDia.get(dia) ?? []).map((t) =>
-        opcao('hora', String(t), hora.format(t), t === escolhido),
-      ),
-    )
-    if (foco)
-      raiz
-        .querySelector<HTMLInputElement>(`input[name="${foco.name}"][value="${foco.value}"]`)
-        ?.focus({ preventScroll: true })
-    const atual = dias.querySelector('input:checked')?.parentElement
-    if (atual)
-      dias.scrollLeft =
-        atual.getBoundingClientRect().left -
-        dias.getBoundingClientRect().left +
-        dias.scrollLeft +
-        (atual.clientWidth - dias.clientWidth) / 2
+    el.enviar.disabled = selecao.escolhido === undefined
+    preservandoFoco(raiz, () => {
+      renderizarDias(el.dias, proximosDias(diaLocal(agora), agenda.dias), {
+        selecionado: selecao.dia,
+        comVaga: (dia) => ajuste.porDia.has(dia),
+      })
+      renderizarHoras(el.horas, ajuste.porDia.get(selecao.dia) ?? [], selecao.escolhido)
+    })
   }
+
+  /** Busca a agenda. Com `abrir`, confere se o horário escolhido continua livre e abre o WhatsApp. */
   async function carregar(revalidar: boolean, abrir = false) {
     if (carregando) return
     carregando = true
-    const anterior = escolhido
-    const id = modalidade.value
-    enviar.disabled = true
-    tentar.disabled = true
-    aviso.textContent = abrir ? home.verificando : home.carregando
+    const anterior = { escolhido: selecao.escolhido, tiragem: el.modalidade.value }
+    el.enviar.disabled = true
+    el.tentar.disabled = true
+    el.aviso.textContent = abrir ? textos.verificando : textos.carregando
     try {
-      const resposta = await fetch(
-        '/api/disponibilidade?dias=' + site.agenda.dias + (revalidar ? '&revalidar=1' : ''),
-        { cache: 'no-store', signal: AbortSignal.timeout(15000) },
-      )
-      if (!resposta.ok) throw new Error()
-      livres = await resposta.json()
-      const modo = resposta.headers.get('X-Agenda')
-      const teste = pegar('[data-mock]')
-      teste.hidden = !modo
-      teste.textContent = modo === 'teste-local' ? home.testeLocal : home.simulado
+      const resposta = await buscarLivres({ revalidar, cache: 'no-store' })
+      livres = resposta.livres
+      mostrarModo(resposta.modo)
       desenhar()
-      if (abrir && anterior !== undefined && escolhido === anterior && id === modalidade.value) {
-        const url = agendamento(tiragem(), anterior)
-        const aba = window.open('about:blank', '_blank')
-        if (aba) {
-          aba.opener = null
-          aba.location.replace(url)
-        } else window.location.assign(url)
-      }
+      const mantido =
+        anterior.escolhido !== undefined &&
+        selecao.escolhido === anterior.escolhido &&
+        el.modalidade.value === anterior.tiragem
+      if (abrir && mantido) abrirEmNovaAba(agendamento(tiragem(), anterior.escolhido!))
     } catch {
-      livres = []
-      escolhido = undefined
-      escolhas.hidden = true
-      alternativa.hidden = false
-      tentar.hidden = false
-      aviso.textContent = home.erro
+      mostrarFalha()
     } finally {
       carregando = false
-      tentar.disabled = false
-      enviar.disabled = escolhido === undefined
+      el.tentar.disabled = false
+      el.enviar.disabled = selecao.escolhido === undefined
     }
   }
-  modalidade.onchange = () => {
-    escolhido = undefined
+
+  function trocarTiragem() {
+    selecao = { ...selecao, escolhido: undefined }
     if (livres.length) desenhar()
   }
-  dias.onchange = (e) => {
-    dia = (e.target as HTMLInputElement).value
-    escolhido = undefined
-    desenhar()
-  }
-  horas.onchange = (e) => {
-    escolhido = Number((e.target as HTMLInputElement).value)
-    enviar.disabled = carregando
-    aviso.textContent = ''
-  }
-  enviar.onclick = () => carregar(true, true)
-  tentar.onclick = () => carregar(true)
-  document.addEventListener('visibilitychange', () => {
-    if (iniciou && !document.hidden) void carregar(true)
+
+  el.modalidade.addEventListener('change', trocarTiragem)
+  document.addEventListener(TIRAGEM_ESCOLHIDA, (evento) => {
+    el.modalidade.value = (evento as CustomEvent<DetalheTiragem>).detail.id
+    trocarTiragem()
   })
-  const observer = new IntersectionObserver(
-    ([entrada]) => {
-      if (!entrada.isIntersecting) return
-      observer.disconnect()
+  el.dias.addEventListener('change', (evento) => {
+    selecao = { dia: (evento.target as HTMLInputElement).value }
+    desenhar()
+  })
+  el.horas.addEventListener('change', (evento) => {
+    selecao = { ...selecao, escolhido: Number((evento.target as HTMLInputElement).value) }
+    el.enviar.disabled = carregando
+    el.aviso.textContent = ''
+  })
+  el.enviar.addEventListener('click', () => carregar(true, true))
+  el.tentar.addEventListener('click', () => carregar(true))
+  aoVoltarParaPagina(() => {
+    if (iniciou) void carregar(true)
+  })
+  quandoVisivel(
+    raiz,
+    () => {
       iniciou = true
       void carregar(false)
     },
-    { rootMargin: '400px' },
+    '400px',
   )
-  observer.observe(raiz)
 }

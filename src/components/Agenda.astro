@@ -1,62 +1,59 @@
 ---
 import { home } from '../content/home'
-import { site } from '../content/site'
+import { mensagens } from '../content/mensagens'
 import { tiragens } from '../content/tiragens'
-import { ui } from '../content/estilo'
+import { ui } from '../content/ui'
 import { whatsapp } from '../lib/whatsapp'
 import Botao from './ui/Botao.astro'
+import SeletorDia from './ui/SeletorDia.astro'
+import SeletorHorario from './ui/SeletorHorario.astro'
+const textos = home.agenda
 ---
 
 <section id="agenda" class="bloco divisao grid gap-8 md:grid-cols-2">
   <div>
-    <h2 class="titulo mb-4">{home.agenda}</h2>
-    <p class="max-w-leitura text-nevoa">{home.fuso}</p>
+    <h2 class="titulo mb-4">{textos.titulo}</h2>
+    <p class="max-w-leitura text-nevoa">{textos.fuso}</p>
     <p data-mock hidden class="mt-4 text-ouro">
-      {home.simulado}
+      {textos.simulado}
     </p>
   </div>
   <div class="min-w-0 space-y-6">
     <label class="block">
-      {home.modalidade}
+      {textos.modalidade}
       <select
         id="modalidade"
         class="mt-2 block w-full bg-noite-2 rounded-campo border border-nevoa min-h-12 px-3"
       >
         {tiragens.map((t) => (
-          <option value={t.id}>
-            {t.nome} · {t.duracaoMinutos} min
-          </option>
+          <option value={t.id}>{t.nome + ui.separador + ui.minutos(t.duracaoMinutos)}</option>
         ))}
       </select>
     </label>
     <p role="status" class="text-ouro"></p>
     <div data-escolhas hidden class="space-y-6">
-      <fieldset class="min-w-0">
-        <legend>{ui.dia}</legend>
-        <div data-dias data-lenis-prevent-horizontal class="flex gap-2 overflow-x-auto p-2"></div>
-      </fieldset>
-      <fieldset>
-        <legend>{ui.hora}</legend>
-        <div data-horas class="flex gap-3 flex-wrap mt-3"></div>
-      </fieldset>
+      <SeletorDia grupo="dia" />
+      <SeletorHorario grupo="hora" />
       <div data-envio>
         <Botao tipo="whats" disabled>
-          {home.enviar}
+          {textos.enviar}
         </Botao>
-        <p class="mt-2 text-nevoa">{site.confirmacao}</p>
+        <p class="mt-2 text-nevoa">{mensagens.confirmacao}</p>
       </div>
     </div>
     <div data-alternativa>
-      <Botao tipo="whats" href={whatsapp(site.mensagens.horarios)}>
-        {home.consultar}
+      <Botao tipo="whats" href={whatsapp(mensagens.horarios)}>
+        {textos.consultar}
       </Botao>
       <button type="button" hidden class="min-h-12 px-4 underline">
-        {home.tentar}
+        {textos.tentar}
       </button>
     </div>
   </div>
 </section>
 <script>
+  import { elemento } from '../lib/dom'
   import { iniciarAgenda } from '../lib/agenda/cliente'
-  iniciarAgenda(document.querySelector<HTMLElement>('#agenda')!)
+  import { seletoresAgenda } from '../lib/agenda/seletores'
+  iniciarAgenda(elemento(seletoresAgenda.raiz))
 </script>

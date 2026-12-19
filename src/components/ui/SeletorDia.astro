@@ -1,34 +1,23 @@
 ---
-import { ui } from '../../content/estilo'
+import { ui } from '../../content/ui'
+import ChipDia from './ChipDia.astro'
 interface Props {
-  dias: string[]
   grupo: string
-  selecionado: string
+  dias?: string[]
+  selecionado?: string
 }
-const { dias, grupo, selecionado } = Astro.props
+const { grupo, dias = [], selecionado } = Astro.props
 ---
 
 <fieldset class="min-w-0">
   <legend>{ui.dia}</legend>
-  <div class="flex gap-2 overflow-x-auto p-2">
-    {dias.map((dia) => {
-      const d = new Date(dia + 'T12:00:00Z')
-      return (
-        <label class="opcao shrink-0 flex-col">
-          <input
-            class="sr-only"
-            type="radio"
-            name={grupo}
-            value={dia}
-            checked={dia === selecionado}
-            aria-label={d.toLocaleDateString('pt-BR', { dateStyle: 'full', timeZone: 'UTC' })}
-          />
-          <span class="rotulo">
-            {d.toLocaleDateString('pt-BR', { weekday: 'short', timeZone: 'UTC' })}
-          </span>
-          {d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', timeZone: 'UTC' })}
-        </label>
-      )
-    })}
+  <div data-dias data-lenis-prevent-horizontal class="flex gap-2 overflow-x-auto p-2">
+    {dias.map((dia) => (
+      <ChipDia grupo={grupo} dia={dia} selecionado={dia === selecionado} />
+    ))}
   </div>
+  <!-- Modelo clonado pelo script da agenda, que monta os dias no navegador. -->
+  <template data-modelo>
+    <ChipDia grupo={grupo} dia="2000-01-01" />
+  </template>
 </fieldset>
