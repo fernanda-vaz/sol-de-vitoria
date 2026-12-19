@@ -1,4 +1,6 @@
 ---
+import Simbolo from './ui/Simbolo.astro'
+import { movimento } from '../content/movimento'
 const cartas = [
   [-38, 'vinho'],
   [38, 'vinho'],
@@ -8,60 +10,91 @@ const cartas = [
 ] as const
 ---
 
-<svg
-  viewBox="0 0 560 410"
-  class="w-full max-w-xl mx-auto text-ouro"
-  fill="none"
-  stroke="currentColor"
-  aria-hidden="true"
->
-  <g opacity=".55">
-    <circle cx="280" cy="259" r="229" stroke-dasharray="1 7" stroke-width="2" />
-    <path d="M26 259a254 254 0 0 1 508 0" />
-    {Array.from({ length: 45 }, (_, i) => (
-      <path d={i % 4 ? 'M280 11v7' : 'M280 9v17'} transform={`rotate(${(i - 22) * 4} 280 259)`} />
-    ))}
-  </g>
-  {cartas.map(([angulo, cor]) => (
-    <g transform={`rotate(${angulo} 280 405)`}>
-      <rect x="195" y="65" width="170" height="272" rx="14" fill={`var(--color-${cor})`} />
-      <rect x="202" y="72" width="156" height="258" rx="10" />
-      <path d="M211 118Q211 81 248 81H312Q349 81 349 118V284Q349 321 312 321H248Q211 321 211 284Z" />
-      {[0, 180].map((a) => (
-        <g transform={`rotate(${a} 280 201)`}>
-          <path d="M280 85l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="currentColor" />
-          <path d="M218 117q7-27 34-27M342 117q-7-27-34-27" />
-          <circle cx="224" cy="104" r="3" />
-          <circle cx="336" cy="104" r="3" />
-        </g>
-      ))}
-      <g transform="translate(280 201)">
-        {angulo === 0 ? (
-          <>
-            <circle r="31" fill="currentColor" />
-            {Array.from({ length: 28 }, (_, i) => (
-              <path
-                d={i % 2 ? 'M-2 -36L0 -52 2 -36Z' : 'M-3 -36L0 -66 3 -36Z'}
-                transform={`rotate(${(i * 360) / 28})`}
-                fill="currentColor"
-              />
-            ))}
-            <path
-              d="M-20 0q5-6 11 0M9 0q5-6 11 0M0-3l-3 11h5M-6 14q6 5 12 0"
-              stroke="var(--color-noite)"
-              stroke-linecap="round"
-            />
-          </>
-        ) : (
-          <>
-            <ellipse rx="57" ry="80" />
-            <ellipse rx="50" ry="73" stroke-dasharray="1 4" />
-            <path d="M0-69 45 0 0 69-45 0Z M-42-49 42 49 M42-49-42 49" />
-            <circle r="26" />
-            <path d="M0-26 6-6 26 0 6 6 0 26-6 6-26 0-6-6Z" fill="currentColor" />
-          </>
-        )}
+<div class="mx-auto max-w-xl text-center">
+  <div data-leque class="relative text-ouro">
+    <svg
+      viewBox="0 0 560 410"
+      class="w-full max-w-xl mx-auto text-ouro"
+      fill="none"
+      stroke="currentColor"
+      aria-hidden="true"
+    >
+      <g opacity=".55">
+        <circle cx="280" cy="259" r="229" stroke-dasharray="1 7" stroke-width="2" />
+        <path d="M26 259a254 254 0 0 1 508 0" />
+        {Array.from({ length: 45 }, (_, i) => (
+          <path
+            d={i % 4 ? 'M280 11v7' : 'M280 9v17'}
+            transform={`rotate(${(i - 22) * 4} 280 259)`}
+          />
+        ))}
       </g>
-    </g>
-  ))}
-</svg>
+    </svg>
+    {cartas.map(([angulo, cor], i) => (
+      <button
+        disabled
+        type="button"
+        data-angulo={angulo}
+        aria-label={movimento.escolher + ' ' + (i + 1)}
+        style={`transform:rotate(${angulo}deg)`}
+      >
+        <span data-giro>
+          <svg viewBox="194 64 172 274" fill="none" stroke="currentColor" aria-hidden="true">
+            <g>
+              <rect x="195" y="65" width="170" height="272" rx="14" fill={`var(--color-${cor})`} />
+              <rect x="202" y="72" width="156" height="258" rx="10" />
+              <path d="M211 118Q211 81 248 81H312Q349 81 349 118V284Q349 321 312 321H248Q211 321 211 284Z" />
+              {[0, 180].map((a) => (
+                <g transform={`rotate(${a} 280 201)`}>
+                  <path d="M280 85l4 11 11 4-11 4-4 11-4-11-11-4 11-4Z" fill="currentColor" />
+                  <path d="M218 117q7-27 34-27M342 117q-7-27-34-27" />
+                  <circle cx="224" cy="104" r="3" />
+                  <circle cx="336" cy="104" r="3" />
+                </g>
+              ))}
+              <g transform="translate(280 201)">
+                {angulo === 0 ? (
+                  <>
+                    <circle r="31" fill="currentColor" />
+                    {Array.from({ length: 28 }, (_, i) => (
+                      <path
+                        d={i % 2 ? 'M-2 -36L0 -52 2 -36Z' : 'M-3 -36L0 -66 3 -36Z'}
+                        transform={`rotate(${(i * 360) / 28})`}
+                        fill="currentColor"
+                      />
+                    ))}
+                    <path
+                      d="M-20 0q5-6 11 0M9 0q5-6 11 0M0-3l-3 11h5M-6 14q6 5 12 0"
+                      stroke="var(--color-noite)"
+                      stroke-linecap="round"
+                    />
+                  </>
+                ) : (
+                  <>
+                    <ellipse rx="57" ry="80" />
+                    <ellipse rx="50" ry="73" stroke-dasharray="1 4" />
+                    <path d="M0-69 45 0 0 69-45 0Z M-42-49 42 49 M42-49-42 49" />
+                    <circle r="26" />
+                    <path d="M0-26 6-6 26 0 6 6 0 26-6 6-26 0-6-6Z" fill="currentColor" />
+                  </>
+                )}
+              </g>
+            </g>
+          </svg>
+          <span data-frente aria-hidden="true">
+            {movimento.cartas.map((c) => (
+              <span hidden={c.icone !== 'estrela'} data-icone={c.icone}>
+                <Simbolo nome={c.icone} />
+              </span>
+            ))}
+          </span>
+        </span>
+      </button>
+    ))}
+  </div>
+  <p data-momento aria-live="polite" class="text-nevoa text-center text-rotulo"></p>
+</div>
+<script>
+  import { sortear } from '../lib/motion/momento'
+  sortear()
+</script>

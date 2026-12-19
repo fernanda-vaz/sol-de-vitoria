@@ -1,4 +1,5 @@
 ---
+import Disposicao from './Disposicao.astro'
 import { whatsapp } from '../lib/whatsapp'
 import { site } from '../content/site'
 import { home } from '../content/home'
@@ -45,6 +46,7 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
           {preco.format(t.precoCentavos / 100)} · {t.duracaoMinutos} min
         </p>
         <p class="text-nevoa mb-auto">{t.indicacao}</p>
+        <Disposicao quantidade={t.quantidadeCartas} />
         <Botao href="#agenda">{ui.escolher}</Botao>
         <Botao tipo="texto" externo href={whatsapp(site.mensagens.tiragem(t.nome))}>
           {home.perguntar}
@@ -55,7 +57,9 @@ const preco = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL
 </section>
 <script>
   const trilho = document.querySelector<HTMLElement>('[data-trilho]')!
-  const [antes, depois] = document.querySelectorAll<HTMLButtonElement>('#tiragens button')
+  const [antes, depois] = document.querySelectorAll<HTMLButtonElement>(
+    '#tiragens > div:first-child button',
+  )
   const mudar = (sentido: number) => {
     const passo =
       trilho.children[1].getBoundingClientRect().left -

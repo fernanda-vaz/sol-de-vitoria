@@ -121,3 +121,194 @@
     min-height: var(--altura-abertura);
   }
 }
+@theme static {
+  --perspectiva: 900px;
+  --altura-mesa: 144px;
+  --miniatura: clamp(14px, 1.25vw, 20px);
+  --dur-respiro: 4800ms;
+}
+[data-leque] button {
+  position: absolute;
+  left: 34.64%;
+  top: 15.61%;
+  width: 30.72%;
+  height: 66.83%;
+  transform-origin: 50% 124.45%;
+  perspective: var(--perspectiva);
+  border-radius: var(--radius-carta);
+}
+[data-leque] button:is(.escolhida, :focus-visible) {
+  z-index: 2;
+}
+[data-giro],
+[data-giro] > svg,
+[data-frente] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+}
+[data-giro] {
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+}
+[data-frente] {
+  @apply grid place-items-center bg-pergaminho text-vinho rounded-carta border border-ouro;
+  transform: rotateY(180deg);
+  outline: var(--linha) solid currentColor;
+  outline-offset: calc(-2 * var(--spacing));
+}
+.escolhida [data-giro] {
+  transform: rotateY(180deg);
+}
+[data-momento] {
+  min-height: 3lh;
+}
+.mesa {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 55%;
+  height: var(--altura-mesa);
+  margin: auto;
+  gap: var(--spacing);
+  align-content: center;
+  justify-items: center;
+  position: relative;
+}
+.peca {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  max-width: calc(var(--spacing) * 10);
+  aspect-ratio: var(--aspect-carta);
+  border: var(--linha) solid var(--color-ouro);
+  background: var(--color-petroleo);
+  border-radius: var(--radius-campo);
+}
+.peca::after {
+  content: '';
+  width: 53%;
+  aspect-ratio: 1;
+  transform: rotate(45deg);
+  border: var(--linha) solid var(--color-ouro);
+}
+[data-total='5'] .peca,
+[data-total='9'] .peca {
+  max-width: calc(6 * var(--spacing));
+}
+[data-total='5'] .peca:first-child,
+[data-total='5'] .peca:last-child {
+  grid-column: 2;
+}
+[data-total='5'] .peca:nth-child(2) {
+  grid-column: 1;
+}
+[data-total='36'] .mesa {
+  width: 100%;
+  grid-template-columns: repeat(9, 1fr);
+}
+[data-total='36'] .peca {
+  max-width: var(--miniatura);
+}
+[aria-expanded='false'] .peca {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: calc(10 * var(--spacing));
+}
+[aria-expanded='false'] .peca:nth-last-child(2) {
+  transform: rotate(-9deg);
+}
+[aria-expanded='false'] .peca:nth-last-child(3) {
+  transform: rotate(9deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  [data-giro] {
+    transition: transform var(--dur-lenta) var(--ease-virar);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-momento],
+  .opcao,
+  [data-envio] button {
+    transition: opacity var(--dur-rapida);
+  }
+  ::view-transition-group(*) {
+    animation: none;
+  }
+}
+[data-abertura]:not([hidden]) {
+  display: flex;
+}
+[data-envio] button {
+  position: relative;
+}
+[data-envio] button::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--spacing));
+  border-radius: var(--radius-campo);
+  padding: var(--foco);
+  background: conic-gradient(
+    from var(--angulo-brilho),
+    transparent 70%,
+    var(--color-ouro),
+    transparent
+  );
+  mask:
+    linear-gradient(black 0 0) content-box,
+    linear-gradient(black 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  opacity: 0;
+}
+@property --angulo-brilho {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: true;
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-envio] .brilho::before {
+    animation: brilho var(--dur-lenta) var(--ease-suave);
+  }
+}
+@keyframes brilho {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    --angulo-brilho: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-horas] label,
+  .escolhida [data-frente],
+  [data-envio] button:enabled {
+    animation: aparecer var(--dur-rapida);
+  }
+}
+@keyframes aparecer {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+[data-giro] {
+  --volta: 0deg;
+  rotate: y var(--volta);
+}
+[data-angulo]:focus-visible {
+  outline-offset: 0;
+}
