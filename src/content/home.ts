@@ -73,5 +73,6 @@ export const home = {
   rodape: {
     voltar: 'Voltar ao topo ↑',
     privacidade: 'Privacidade',
+    credito: { texto: 'Desenvolvido por', nome: 'Fernanda Vaz', href: 'https://fevaz.com.br' },
   },
 }

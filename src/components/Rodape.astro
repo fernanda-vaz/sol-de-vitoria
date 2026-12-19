@@ -2,6 +2,7 @@
 import { bio } from '../content/links'
 import { home } from '../content/home'
 import { site } from '../content/site'
+import { atributosLink } from '../lib/links'
 import { whatsapp } from '../lib/whatsapp'
 import Botao from './ui/Botao.astro'
 import Sanfona from './ui/Sanfona.astro'
@@ -25,4 +26,14 @@ const textos = home.rodape
   <Sanfona titulo={textos.privacidade} class="max-w-leitura">
     <p class="pb-4">{site.privacidade}</p>
   </Sanfona>
+  <p class="divisao pt-6 text-rotulo">
+    {textos.credito.texto}{' '}
+    <a
+      class="inline-flex min-h-toque items-center text-pergaminho underline underline-offset-4 hover:text-ouro"
+      href={textos.credito.href}
+      {...atributosLink(textos.credito.href)}
+    >
+      {textos.credito.nome}
+    </a>
+  </p>
 </footer>
