@@ -6,7 +6,7 @@ import retrato from '../assets/sobre.png'
 import { site } from '../content/site'
 import { bio } from '../content/links'
 import { home } from '../content/home'
-import { ui } from '../content/estilo'
+import { ui } from '../content/ui'
 import { depoimentos } from '../content/depoimentos'
 import { whatsapp } from '../lib/whatsapp'
 import Cabecalho from '../components/ui/Cabecalho.astro'
@@ -50,7 +50,7 @@ import Agenda from '../components/Agenda.astro'
         <h1 class="font-display text-display leading-none">{site.nome}</h1>
         <p class="max-w-leitura">{site.chamada}</p>
         <Botao href="#agenda">
-          {ui.botoes[0]}{' '}
+          {ui.agendar}{' '}
           <span class="ml-4" aria-hidden="true">
             ↓
           </span>
