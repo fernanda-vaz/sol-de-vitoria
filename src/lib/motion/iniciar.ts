@@ -53,6 +53,7 @@ export function iniciar() {
         if (!ativo) return
         const lenis = new Lenis({
           autoRaf: true,
+          anchors: true,
           prevent: (el) => el.tagName === 'DIALOG',
         })
         lenis.on('scroll', ScrollTrigger.update)

@@ -7,7 +7,7 @@ test('permite pular para o conteúdo e fechar o menu com Esc', async ({ page, br
   await expect(page.locator('a[href="#conteudo"]')).toBeFocused()
   await page.keyboard.press('Enter')
   await expect(page.locator('main')).toBeFocused()
-  const menu = page.locator('header > button')
+  const menu = page.locator('header button[aria-haspopup]')
   await menu.focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('dialog button')).toBeFocused()

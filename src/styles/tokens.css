@@ -52,6 +52,13 @@
 @layer base {
   html {
     scroll-padding-bottom: calc(var(--spacing) * 20);
+    /* Âncoras param abaixo do cabeçalho fixo. */
+    scroll-padding-top: calc(var(--spacing) * 22);
+  }
+  @media (min-width: 48rem) {
+    html {
+      scroll-padding-top: calc(var(--spacing) * 27);
+    }
   }
   body {
     overflow-wrap: anywhere;
@@ -248,6 +255,79 @@
     transition-duration: var(--dur-suave);
     transition-timing-function: var(--ease-suave);
   }
+  /* Âncoras rolam suavemente depois da carga (classe posta por lib/motion/carregar.ts); com Lenis ativo, ele assume a rolagem. */
+  html.rolagem-suave:not(.lenis) {
+    scroll-behavior: smooth;
+  }
+  /* Menu em tela cheia: entra e sai com opacidade e um leve deslocamento. */
+  dialog[data-menu] {
+    opacity: 0;
+    translate: 0 calc(-2 * var(--spacing));
+    transition:
+      opacity var(--dur-suave) var(--ease-suave),
+      translate var(--dur-media) var(--ease-suave),
+      display var(--dur-suave) allow-discrete,
+      overlay var(--dur-suave) allow-discrete;
+  }
+  dialog[data-menu][open] {
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    dialog[data-menu][open] {
+      opacity: 0;
+      translate: 0 calc(-2 * var(--spacing));
+    }
+  }
+  .cabecalho {
+    transition:
+      background-color var(--dur-media) var(--ease-suave),
+      border-color var(--dur-media) var(--ease-suave),
+      backdrop-filter var(--dur-media) var(--ease-suave);
+  }
+  /* Os itens do menu entram em sequência depois que o fundo aparece. */
+  dialog[data-menu] [data-item] {
+    --atraso: 0s;
+    opacity: 0;
+    translate: 0 calc(4 * var(--spacing));
+    transition:
+      opacity var(--dur-media) var(--ease-suave) var(--atraso),
+      translate var(--dur-entrada) var(--ease-suave) var(--atraso),
+      color var(--dur-suave) var(--ease-suave);
+  }
+  dialog[data-menu][open] [data-item] {
+    --atraso: calc(var(--dur-rapida) + var(--ordem) * var(--stagger));
+    opacity: 1;
+    translate: 0;
+  }
+  @starting-style {
+    dialog[data-menu][open] [data-item] {
+      opacity: 0;
+      translate: 0 calc(4 * var(--spacing));
+    }
+  }
+  /* Barra fixa: sobe e desce em vez de surgir. */
+  aside[data-apos] {
+    transition:
+      translate var(--dur-media) var(--ease-suave),
+      opacity var(--dur-media) var(--ease-suave),
+      display var(--dur-media) allow-discrete;
+  }
+  aside[data-apos][hidden] {
+    translate: 0 100%;
+    opacity: 0;
+  }
+  @starting-style {
+    aside[data-apos]:not([hidden]) {
+      translate: 0 100%;
+      opacity: 0;
+    }
+  }
+  .sanfona-icone {
+    transition:
+      rotate var(--dur-media) var(--ease-suave),
+      translate var(--dur-media) var(--ease-suave);
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   [data-momento],
@@ -322,4 +402,22 @@
 @theme static {
   --dur-pulso: 3s;
   --recuo-toque: 2px;
+}
+
+/* Cabeçalho fixo: transparente no topo; ao rolar, vira vidro fosco escuro com uma linha fina. */
+.cabecalho {
+  border-bottom: var(--linha) solid transparent;
+}
+.cabecalho[data-rolado] {
+  background: color-mix(in srgb, var(--color-noite) 80%, transparent);
+  border-color: color-mix(in srgb, var(--color-ouro) 25%, transparent);
+  backdrop-filter: blur(var(--desfoque)) saturate(1.4);
+  -webkit-backdrop-filter: blur(var(--desfoque)) saturate(1.4);
+}
+/* Menu em tela cheia com a mesma luz fria do topo da página. */
+.menu {
+  background-image: radial-gradient(120% 70svh at 50% 0%, var(--color-noite-3), transparent 70%);
+}
+.menu::backdrop {
+  background: var(--color-noite);
 }
